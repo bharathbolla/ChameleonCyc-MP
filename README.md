@@ -6,6 +6,8 @@
 
 **100% open-source benchmarking across 6,889 audited macrocycles, stereochemical activity-cliff dissection, ESM-2 inverse-scaling audit, inside-fold Top-K Sparse Autoencoders + Exact TreeSHAP, DoWhy/EconML structural causal validation, explicit-solvent 4D-Plus MD (1.032M frames), and an interactive medicinal-chemistry web platform (`ChameleonCyc-Explorer v3`).**
 
+[![Manuscript v11](https://img.shields.io/badge/Manuscript-v11_DOCX-0F2942?style=for-the-badge)](paper/ChameleonCyc_MP_Manuscript_v11.docx)
+[![Supporting Info](https://img.shields.io/badge/Supplement-Tables_S1--S11_+_Figs_S1--S12-047857?style=for-the-badge)](paper/ChameleonCyc_MP_Supporting_Information_v11.docx)
 [![Live Web App](https://img.shields.io/badge/Live_App-ChameleonCyc--Explorer_v3-003366?style=for-the-badge&logo=streamlit&logoColor=white)](https://chameleoncyc-explorer-189627569441.us-central1.run.app/)
 [![CycPeptMPDB](https://img.shields.io/badge/Dataset-6%2C889_PAMPA_%2B_5%2C135_4D--MD-0F766E?style=for-the-badge)](results/)
 [![Cellular Assays](https://img.shields.io/badge/Cell_Transfer-Caco--2_%7C_RRCK_%7C_MDCK-7C3AED?style=for-the-badge)](src/run_rev1_cell_assay_transfer.py)
@@ -178,6 +180,7 @@ python src/run_4d_plus_r1_r2_r3_benchmark.py
 
 ```text
 chameleoncyc-mp/
+├── paper/                      # v11_FINAL Manuscript & Supporting Information (DOCX)
 ├── src/                        # 18 leak-free, reproducible experiment scripts (E1-E6, Rev1-Rev3, 4D-Plus)
 ├── scripts/figures/            # 300-DPI publication figure generation scripts
 ├── figures/                    # Clean 300-DPI manuscript & TOC graphics
