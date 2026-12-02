@@ -135,7 +135,7 @@ docker run -p 7860:7860 chameleoncyc-explorer
 
 ### 1. Clone & Install Environment
 ```bash
-git clone https://github.com/bharathbolla/chameleoncyc-mp.git
+git clone https://github.com/bharathbolla/ChameleonCyc-MP.git
 cd chameleoncyc-mp
 python -m venv .venv && source .venv/bin/activate   # Windows: .venv\Scripts\activate
 pip install -r environment_lock.txt
@@ -201,7 +201,7 @@ chameleoncyc-mp/
   author  = {Bolla, Bharath Kumar and Upadhyayula, Raghavender Surya},
   journal = {Journal of Chemical Information and Modeling},
   year    = {2026},
-  note    = {Submitted; code and interactive platform available at https://github.com/bharathbolla/chameleoncyc-mp}
+  note    = {Submitted; code and interactive platform available at https://github.com/bharathbolla/ChameleonCyc-MP}
 }
 ```
 
