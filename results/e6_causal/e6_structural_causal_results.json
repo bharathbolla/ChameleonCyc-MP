@@ -1,0 +1,108 @@
+{
+  "n_peptides": 6889,
+  "confounders": [
+    "MW",
+    "MaxRingSize",
+    "HeavyAtoms",
+    "AromRings",
+    "AliphRings",
+    "NumRings",
+    "FracCSP3",
+    "RotBonds",
+    "DL_Stereo_Balance",
+    "BertzCT",
+    "Lab_0",
+    "Lab_1",
+    "Lab_2",
+    "Lab_3",
+    "Lab_4",
+    "Lab_5",
+    "Lab_6",
+    "Lab_7",
+    "Lab_8",
+    "Lab_9"
+  ],
+  "effect_modifiers": [
+    "MW",
+    "MaxRingSize",
+    "TPSA",
+    "HBD",
+    "cLogP"
+  ],
+  "treatments": {
+    "Acyclic_NMe_Count": {
+      "dowhy": {
+        "treatment": "Acyclic_NMe_Count",
+        "dowhy_backdoor_ate": 0.24682097001526948,
+        "ci_95": [
+          0.22298339965568892,
+          0.27065854037485093
+        ],
+        "p_value": 5.292344687413668e-89,
+        "refutation_placebo_effect": 6.083838156641264e-05,
+        "refutation_placebo_p": 0.493121599273461,
+        "refutation_random_common_cause_effect": 0.24682666941434264,
+        "refutation_subset_80pct_effect": 0.24283683156415733
+      },
+      "econml": {
+        "econml_linear_dml_ate": 0.05795698553157558,
+        "econml_linear_dml_ci95": [
+          0.022143323220335652,
+          0.0937706478428155
+        ],
+        "causal_forest_mean_cate": 0.02811643898250524,
+        "causal_forest_p10_cate": -0.13208061174618,
+        "causal_forest_p90_cate": 0.21395183824780115,
+        "tpsa_stratified_cate": {
+          "low_TPSA_mean_CATE": -0.013444857860908694,
+          "mid_TPSA_mean_CATE": 0.04179065785804252,
+          "high_TPSA_mean_CATE": 0.062464576719078915,
+          "tpsa_tertiles": [
+            159.75,
+            235.4600067138672
+          ]
+        }
+      }
+    },
+    "Exposed_Amide_NH": {
+      "dowhy": {
+        "treatment": "Exposed_Amide_NH",
+        "dowhy_backdoor_ate": -0.18185644420695013,
+        "ci_95": [
+          -0.1996902853535571,
+          -0.16402260306034216
+        ],
+        "p_value": 1.8723864782044433e-86,
+        "refutation_placebo_effect": -0.0002682668619279127,
+        "refutation_placebo_p": 0.4865191771095496,
+        "refutation_random_common_cause_effect": -0.18186547170849146,
+        "refutation_subset_80pct_effect": -0.18199965252060196
+      },
+      "econml": {
+        "econml_linear_dml_ate": -0.05201165864621003,
+        "econml_linear_dml_ci95": [
+          -0.08505806278560199,
+          -0.01896525450681808
+        ],
+        "causal_forest_mean_cate": 0.05669354522008298,
+        "causal_forest_p10_cate": -0.21760426208946396,
+        "causal_forest_p90_cate": 0.34728104675317234,
+        "tpsa_stratified_cate": {
+          "low_TPSA_mean_CATE": -0.059805464036634066,
+          "mid_TPSA_mean_CATE": 0.20163409730507278,
+          "high_TPSA_mean_CATE": 0.028594300069376417,
+          "tpsa_tertiles": [
+            159.75,
+            235.4600067138672
+          ]
+        }
+      }
+    }
+  },
+  "natural_counterfactual_pairs": {
+    "n_same_lab_nme_pairs": 1652,
+    "mean_delta_logP_per_plus1_NMe": 0.14377723970944312,
+    "median_delta_logP_per_plus1_NMe": 0.13999999999999968,
+    "pct_positive_gain": 58.595641646489106
+  }
+}

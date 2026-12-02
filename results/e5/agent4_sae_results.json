@@ -1,0 +1,1633 @@
+{
+  "timestamp_utc": "2026-11-26T03:31:05.599918+00:00",
+  "elapsed_seconds": 1201.57,
+  "hardware": {
+    "device": "NVIDIA GeForce GTX 1080",
+    "peak_vram_mb": 446.59
+  },
+  "n_molecules": 6889,
+  "lm_dims": {
+    "ChemBERTa-77M-MTR": 384,
+    "ChemBERTa-77M-MLM": 384,
+    "ESM-2-35M": 480,
+    "concat": 1248
+  },
+  "sae_hyperparams": {
+    "d_in": 1248,
+    "d_sae": 2048,
+    "k": 32,
+    "unit_norm_decoder": true,
+    "aux_k": 64
+  },
+  "part_a_linear_probing": {
+    "ChemBERTa-77M-MTR": {
+      "MW": {
+        "R2": 0.9971,
+        "R": 0.9985
+      },
+      "HBD": {
+        "R2": 0.9968,
+        "R": 0.9984
+      },
+      "TPSA": {
+        "R2": 0.9978,
+        "R": 0.9989
+      },
+      "MolLogP": {
+        "R2": 0.9932,
+        "R": 0.9966
+      },
+      "N_methyl_amide_ratio": {
+        "R2": 0.99,
+        "R": 0.995
+      },
+      "D/L_stereochemical_balance": {
+        "R2": 0.4077,
+        "R": 0.6392
+      },
+      "MaxRingSize": {
+        "R2": 0.9715,
+        "R": 0.9857
+      }
+    },
+    "ChemBERTa-77M-MLM": {
+      "MW": {
+        "R2": 0.9925,
+        "R": 0.9963
+      },
+      "HBD": {
+        "R2": 0.9761,
+        "R": 0.988
+      },
+      "TPSA": {
+        "R2": 0.9904,
+        "R": 0.9952
+      },
+      "MolLogP": {
+        "R2": 0.9448,
+        "R": 0.972
+      },
+      "N_methyl_amide_ratio": {
+        "R2": 0.984,
+        "R": 0.992
+      },
+      "D/L_stereochemical_balance": {
+        "R2": 0.4116,
+        "R": 0.6416
+      },
+      "MaxRingSize": {
+        "R2": 0.9651,
+        "R": 0.9824
+      }
+    },
+    "ESM-2-35M": {
+      "MW": {
+        "R2": 0.9817,
+        "R": 0.9908
+      },
+      "HBD": {
+        "R2": 0.6349,
+        "R": 0.7968
+      },
+      "TPSA": {
+        "R2": 0.9652,
+        "R": 0.9824
+      },
+      "MolLogP": {
+        "R2": 0.7177,
+        "R": 0.8474
+      },
+      "N_methyl_amide_ratio": {
+        "R2": 0.2924,
+        "R": 0.5411
+      },
+      "D/L_stereochemical_balance": {
+        "R2": 0.3758,
+        "R": 0.6133
+      },
+      "MaxRingSize": {
+        "R2": 0.9655,
+        "R": 0.9826
+      }
+    },
+    "Concat_All3_LMs": {
+      "MW": {
+        "R2": 0.9987,
+        "R": 0.9994
+      },
+      "HBD": {
+        "R2": 0.9971,
+        "R": 0.9986
+      },
+      "TPSA": {
+        "R2": 0.9981,
+        "R": 0.9991
+      },
+      "MolLogP": {
+        "R2": 0.9947,
+        "R": 0.9973
+      },
+      "N_methyl_amide_ratio": {
+        "R2": 0.9922,
+        "R": 0.9961
+      },
+      "D/L_stereochemical_balance": {
+        "R2": 0.428,
+        "R": 0.6542
+      },
+      "MaxRingSize": {
+        "R2": 0.9868,
+        "R": 0.9934
+      }
+    }
+  },
+  "part_b_sae_discovery": {
+    "sae_stats": {
+      "recon_mse": 0.00619,
+      "recon_r2": 0.9938,
+      "dead_latent_count": 861,
+      "dead_latent_frac": 0.4204,
+      "mean_l0": 32.0
+    },
+    "random_direction_control_50trials": {
+      "n_trials": 50,
+      "sae_max_abs_r": 0.2948,
+      "rand_max_abs_r_mean": 0.2825,
+      "rand_max_abs_r_sd": 0.0213,
+      "sae_top12_mean_abs_r": 0.2561,
+      "rand_top12_mean_abs_r_mean": 0.2305,
+      "rand_top12_mean_abs_r_sd": 0.0099,
+      "empirical_p_top12_exceeds_rand": 0.0196
+    },
+    "top12_latents": [
+      {
+        "rank": 1,
+        "latent_id": 1601,
+        "active_freq_pct": 9.61,
+        "r_logP": 0.2948,
+        "p_logP": 3.43e-138,
+        "top_concept_all26": "HallKierAlpha",
+        "r_concept_all26": -0.6166,
+        "top_concept_core7": "MW",
+        "r_concept_core7": 0.5553,
+        "mean_logP_active": -4.953,
+        "mean_logP_inactive": -5.879,
+        "delta_logP_active_minus_inactive": 0.926,
+        "welch_t": 32.38,
+        "welch_p": 1.108e-151,
+        "high_perm_pct_when_active": 83.7,
+        "low_perm_pct_when_active": 3.3,
+        "direction": "High-Perm Enriched",
+        "lm_energy_frac": {
+          "ChemBERTa_MTR": 0.265,
+          "ChemBERTa_MLM": 0.426,
+          "ESM2_35M": 0.31
+        }
+      },
+      {
+        "rank": 2,
+        "latent_id": 771,
+        "active_freq_pct": 9.55,
+        "r_logP": 0.2875,
+        "p_logP": 3.289e-131,
+        "top_concept_all26": "N_Me_count",
+        "r_concept_all26": 0.5548,
+        "top_concept_core7": "MaxRingSize",
+        "r_concept_core7": 0.5134,
+        "mean_logP_active": -5.088,
+        "mean_logP_inactive": -5.864,
+        "delta_logP_active_minus_inactive": 0.777,
+        "welch_t": 22.63,
+        "welch_p": 6.564e-88,
+        "high_perm_pct_when_active": 77.4,
+        "low_perm_pct_when_active": 5.9,
+        "direction": "High-Perm Enriched",
+        "lm_energy_frac": {
+          "ChemBERTa_MTR": 0.315,
+          "ChemBERTa_MLM": 0.4,
+          "ESM2_35M": 0.285
+        }
+      },
+      {
+        "rank": 3,
+        "latent_id": 1497,
+        "active_freq_pct": 12.37,
+        "r_logP": 0.2813,
+        "p_logP": 1.87e-125,
+        "top_concept_all26": "HallKierAlpha",
+        "r_concept_all26": -0.739,
+        "top_concept_core7": "MW",
+        "r_concept_core7": 0.6947,
+        "mean_logP_active": -5.092,
+        "mean_logP_inactive": -5.889,
+        "delta_logP_active_minus_inactive": 0.797,
+        "welch_t": 26.64,
+        "welch_p": 5.464e-121,
+        "high_perm_pct_when_active": 76.3,
+        "low_perm_pct_when_active": 6.0,
+        "direction": "High-Perm Enriched",
+        "lm_energy_frac": {
+          "ChemBERTa_MTR": 0.488,
+          "ChemBERTa_MLM": 0.152,
+          "ESM2_35M": 0.36
+        }
+      },
+      {
+        "rank": 4,
+        "latent_id": 1178,
+        "active_freq_pct": 12.12,
+        "r_logP": 0.2732,
+        "p_logP": 3.417e-118,
+        "top_concept_all26": "N_Me_count",
+        "r_concept_all26": 0.525,
+        "top_concept_core7": "MaxRingSize",
+        "r_concept_core7": 0.5152,
+        "mean_logP_active": -5.109,
+        "mean_logP_inactive": -5.884,
+        "delta_logP_active_minus_inactive": 0.775,
+        "welch_t": 26.22,
+        "welch_p": 8.405e-118,
+        "high_perm_pct_when_active": 75.7,
+        "low_perm_pct_when_active": 4.9,
+        "direction": "High-Perm Enriched",
+        "lm_energy_frac": {
+          "ChemBERTa_MTR": 0.224,
+          "ChemBERTa_MLM": 0.217,
+          "ESM2_35M": 0.559
+        }
+      },
+      {
+        "rank": 5,
+        "latent_id": 225,
+        "active_freq_pct": 21.48,
+        "r_logP": -0.2712,
+        "p_logP": 1.934e-116,
+        "top_concept_all26": "N_methyl_amide_ratio",
+        "r_concept_all26": -0.5522,
+        "top_concept_core7": "N_methyl_amide_ratio",
+        "r_concept_core7": -0.5522,
+        "mean_logP_active": -6.271,
+        "mean_logP_inactive": -5.658,
+        "delta_logP_active_minus_inactive": -0.613,
+        "welch_t": -24.52,
+        "welch_p": 1.17e-117,
+        "high_perm_pct_when_active": 17.6,
+        "low_perm_pct_when_active": 18.4,
+        "direction": "Low-Perm Enriched",
+        "lm_energy_frac": {
+          "ChemBERTa_MTR": 0.327,
+          "ChemBERTa_MLM": 0.575,
+          "ESM2_35M": 0.098
+        }
+      },
+      {
+        "rank": 6,
+        "latent_id": 497,
+        "active_freq_pct": 28.7,
+        "r_logP": -0.2667,
+        "p_logP": 1.613e-112,
+        "top_concept_all26": "Amide_NH_count",
+        "r_concept_all26": 0.4691,
+        "top_concept_core7": "N_methyl_amide_ratio",
+        "r_concept_core7": -0.4216,
+        "mean_logP_active": -6.137,
+        "mean_logP_inactive": -5.65,
+        "delta_logP_active_minus_inactive": -0.487,
+        "welch_t": -23.45,
+        "welch_p": 3.024e-114,
+        "high_perm_pct_when_active": 19.3,
+        "low_perm_pct_when_active": 11.6,
+        "direction": "Low-Perm Enriched",
+        "lm_energy_frac": {
+          "ChemBERTa_MTR": 0.47,
+          "ChemBERTa_MLM": 0.347,
+          "ESM2_35M": 0.183
+        }
+      },
+      {
+        "rank": 7,
+        "latent_id": 1456,
+        "active_freq_pct": 10.8,
+        "r_logP": 0.2424,
+        "p_logP": 1.144e-92,
+        "top_concept_all26": "N_Me_count",
+        "r_concept_all26": 0.5357,
+        "top_concept_core7": "MaxRingSize",
+        "r_concept_core7": 0.464,
+        "mean_logP_active": -5.164,
+        "mean_logP_inactive": -5.866,
+        "delta_logP_active_minus_inactive": 0.702,
+        "welch_t": 19.71,
+        "welch_p": 5.732e-72,
+        "high_perm_pct_when_active": 75.0,
+        "low_perm_pct_when_active": 7.8,
+        "direction": "High-Perm Enriched",
+        "lm_energy_frac": {
+          "ChemBERTa_MTR": 0.463,
+          "ChemBERTa_MLM": 0.165,
+          "ESM2_35M": 0.372
+        }
+      },
+      {
+        "rank": 8,
+        "latent_id": 713,
+        "active_freq_pct": 8.97,
+        "r_logP": 0.2417,
+        "p_logP": 3.813e-92,
+        "top_concept_all26": "BertzCT",
+        "r_concept_all26": 0.5641,
+        "top_concept_core7": "MaxRingSize",
+        "r_concept_core7": 0.5544,
+        "mean_logP_active": -5.078,
+        "mean_logP_inactive": -5.86,
+        "delta_logP_active_minus_inactive": 0.783,
+        "welch_t": 23.14,
+        "welch_p": 7.901e-90,
+        "high_perm_pct_when_active": 77.5,
+        "low_perm_pct_when_active": 5.5,
+        "direction": "High-Perm Enriched",
+        "lm_energy_frac": {
+          "ChemBERTa_MTR": 0.261,
+          "ChemBERTa_MLM": 0.418,
+          "ESM2_35M": 0.321
+        }
+      },
+      {
+        "rank": 9,
+        "latent_id": 948,
+        "active_freq_pct": 8.93,
+        "r_logP": 0.2372,
+        "p_logP": 9.283e-89,
+        "top_concept_all26": "MaxRingSize",
+        "r_concept_all26": 0.54,
+        "top_concept_core7": "MaxRingSize",
+        "r_concept_core7": 0.54,
+        "mean_logP_active": -5.132,
+        "mean_logP_inactive": -5.855,
+        "delta_logP_active_minus_inactive": 0.722,
+        "welch_t": 18.96,
+        "welch_p": 3.195e-65,
+        "high_perm_pct_when_active": 76.1,
+        "low_perm_pct_when_active": 8.6,
+        "direction": "High-Perm Enriched",
+        "lm_energy_frac": {
+          "ChemBERTa_MTR": 0.407,
+          "ChemBERTa_MLM": 0.252,
+          "ESM2_35M": 0.341
+        }
+      },
+      {
+        "rank": 10,
+        "latent_id": 611,
+        "active_freq_pct": 6.11,
+        "r_logP": 0.2272,
+        "p_logP": 2.215e-81,
+        "top_concept_all26": "MaxRingSize",
+        "r_concept_all26": 0.3282,
+        "top_concept_core7": "MaxRingSize",
+        "r_concept_core7": 0.3282,
+        "mean_logP_active": -5.335,
+        "mean_logP_inactive": -5.82,
+        "delta_logP_active_minus_inactive": 0.485,
+        "welch_t": 9.25,
+        "welch_p": 9.128e-19,
+        "high_perm_pct_when_active": 68.9,
+        "low_perm_pct_when_active": 10.2,
+        "direction": "High-Perm Enriched",
+        "lm_energy_frac": {
+          "ChemBERTa_MTR": 0.263,
+          "ChemBERTa_MLM": 0.282,
+          "ESM2_35M": 0.455
+        }
+      },
+      {
+        "rank": 11,
+        "latent_id": 1127,
+        "active_freq_pct": 6.52,
+        "r_logP": 0.2255,
+        "p_logP": 4.103e-80,
+        "top_concept_all26": "N_Me_count",
+        "r_concept_all26": 0.2886,
+        "top_concept_core7": "MaxRingSize",
+        "r_concept_core7": 0.2397,
+        "mean_logP_active": -5.028,
+        "mean_logP_inactive": -5.843,
+        "delta_logP_active_minus_inactive": 0.815,
+        "welch_t": 25.8,
+        "welch_p": 1.649e-97,
+        "high_perm_pct_when_active": 80.8,
+        "low_perm_pct_when_active": 1.8,
+        "direction": "High-Perm Enriched",
+        "lm_energy_frac": {
+          "ChemBERTa_MTR": 0.29,
+          "ChemBERTa_MLM": 0.239,
+          "ESM2_35M": 0.471
+        }
+      },
+      {
+        "rank": 12,
+        "latent_id": 1110,
+        "active_freq_pct": 10.35,
+        "r_logP": 0.225,
+        "p_logP": 8.458e-80,
+        "top_concept_all26": "HallKierAlpha",
+        "r_concept_all26": -0.5353,
+        "top_concept_core7": "MaxRingSize",
+        "r_concept_core7": 0.5069,
+        "mean_logP_active": -5.348,
+        "mean_logP_inactive": -5.841,
+        "delta_logP_active_minus_inactive": 0.493,
+        "welch_t": 12.84,
+        "welch_p": 1.54e-34,
+        "high_perm_pct_when_active": 63.4,
+        "low_perm_pct_when_active": 9.5,
+        "direction": "High-Perm Enriched",
+        "lm_energy_frac": {
+          "ChemBERTa_MTR": 0.35,
+          "ChemBERTa_MLM": 0.382,
+          "ESM2_35M": 0.268
+        }
+      }
+    ]
+  },
+  "part_c_leakfree_benchmark": {
+    "regimes": {
+      "R1_10Fold_CV_Clamped": {
+        "E2_LGBM_Chiral_PhysChem": {
+          "all": {
+            "MAE": 0.318,
+            "RMSE": 0.4776,
+            "MSE": 0.2281,
+            "R": 0.8272,
+            "R2": 0.6839,
+            "Spearman": 0.8458
+          },
+          "conflict_excluded_sd_le_05": {
+            "MAE": 0.3174,
+            "RMSE": 0.4769,
+            "MSE": 0.2274,
+            "R": 0.8276,
+            "R2": 0.6845,
+            "Spearman": 0.8461
+          }
+        },
+        "E2_plus_SAE32_LGBM": {
+          "all": {
+            "MAE": 0.3199,
+            "RMSE": 0.4809,
+            "MSE": 0.2312,
+            "R": 0.8247,
+            "R2": 0.6796,
+            "Spearman": 0.8438
+          },
+          "conflict_excluded_sd_le_05": {
+            "MAE": 0.3193,
+            "RMSE": 0.4801,
+            "MSE": 0.2305,
+            "R": 0.8251,
+            "R2": 0.6802,
+            "Spearman": 0.8441
+          }
+        },
+        "E2_plus_RawPCA32_LGBM": {
+          "all": {
+            "MAE": 0.3304,
+            "RMSE": 0.493,
+            "MSE": 0.2431,
+            "R": 0.8147,
+            "R2": 0.6632,
+            "Spearman": 0.8331
+          },
+          "conflict_excluded_sd_le_05": {
+            "MAE": 0.33,
+            "RMSE": 0.4924,
+            "MSE": 0.2425,
+            "R": 0.8149,
+            "R2": 0.6636,
+            "Spearman": 0.8333
+          }
+        },
+        "E2_plus_RandProj32_LGBM": {
+          "all": {
+            "MAE": 0.3322,
+            "RMSE": 0.4975,
+            "MSE": 0.2475,
+            "R": 0.8112,
+            "R2": 0.6571,
+            "Spearman": 0.8317
+          },
+          "conflict_excluded_sd_le_05": {
+            "MAE": 0.3317,
+            "RMSE": 0.4967,
+            "MSE": 0.2467,
+            "R": 0.8116,
+            "R2": 0.6577,
+            "Spearman": 0.832
+          }
+        }
+      },
+      "R2_Hierarchical_OOD_Clamped": {
+        "E2_LGBM_Chiral_PhysChem": {
+          "all": {
+            "MAE": 0.4814,
+            "RMSE": 0.6664,
+            "MSE": 0.4441,
+            "R": 0.6236,
+            "R2": 0.3848,
+            "Spearman": 0.6457
+          },
+          "conflict_excluded_sd_le_05": {
+            "MAE": 0.4807,
+            "RMSE": 0.6654,
+            "MSE": 0.4427,
+            "R": 0.6243,
+            "R2": 0.3858,
+            "Spearman": 0.647
+          }
+        },
+        "E2_plus_SAE32_LGBM": {
+          "all": {
+            "MAE": 0.4831,
+            "RMSE": 0.6659,
+            "MSE": 0.4434,
+            "R": 0.6249,
+            "R2": 0.3857,
+            "Spearman": 0.6449
+          },
+          "conflict_excluded_sd_le_05": {
+            "MAE": 0.4824,
+            "RMSE": 0.6649,
+            "MSE": 0.4422,
+            "R": 0.6255,
+            "R2": 0.3866,
+            "Spearman": 0.6461
+          }
+        },
+        "E2_plus_RawPCA32_LGBM": {
+          "all": {
+            "MAE": 0.4938,
+            "RMSE": 0.6744,
+            "MSE": 0.4547,
+            "R": 0.6093,
+            "R2": 0.37,
+            "Spearman": 0.6224
+          },
+          "conflict_excluded_sd_le_05": {
+            "MAE": 0.4931,
+            "RMSE": 0.6734,
+            "MSE": 0.4535,
+            "R": 0.61,
+            "R2": 0.3709,
+            "Spearman": 0.6236
+          }
+        },
+        "E2_plus_RandProj32_LGBM": {
+          "all": {
+            "MAE": 0.4928,
+            "RMSE": 0.6751,
+            "MSE": 0.4558,
+            "R": 0.6086,
+            "R2": 0.3686,
+            "Spearman": 0.6185
+          },
+          "conflict_excluded_sd_le_05": {
+            "MAE": 0.492,
+            "RMSE": 0.6739,
+            "MSE": 0.4542,
+            "R": 0.6096,
+            "R2": 0.3699,
+            "Spearman": 0.6197
+          }
+        }
+      },
+      "R3_Leave_Source_Out_Clamped": {
+        "E2_LGBM_Chiral_PhysChem": {
+          "all": {
+            "MAE": 0.6707,
+            "RMSE": 0.9116,
+            "MSE": 0.831,
+            "R": 0.1406,
+            "R2": -0.1514,
+            "Spearman": 0.1418
+          },
+          "conflict_excluded_sd_le_05": {
+            "MAE": 0.6704,
+            "RMSE": 0.9115,
+            "MSE": 0.8309,
+            "R": 0.1384,
+            "R2": -0.1527,
+            "Spearman": 0.1408
+          }
+        },
+        "E2_plus_SAE32_LGBM": {
+          "all": {
+            "MAE": 0.6603,
+            "RMSE": 0.8983,
+            "MSE": 0.8069,
+            "R": 0.1627,
+            "R2": -0.1179,
+            "Spearman": 0.1729
+          },
+          "conflict_excluded_sd_le_05": {
+            "MAE": 0.6599,
+            "RMSE": 0.8981,
+            "MSE": 0.8066,
+            "R": 0.1605,
+            "R2": -0.119,
+            "Spearman": 0.1723
+          }
+        },
+        "E2_plus_RawPCA32_LGBM": {
+          "all": {
+            "MAE": 0.6753,
+            "RMSE": 0.9167,
+            "MSE": 0.8403,
+            "R": 0.0989,
+            "R2": -0.1642,
+            "Spearman": 0.1094
+          },
+          "conflict_excluded_sd_le_05": {
+            "MAE": 0.6751,
+            "RMSE": 0.9167,
+            "MSE": 0.8403,
+            "R": 0.0964,
+            "R2": -0.1657,
+            "Spearman": 0.108
+          }
+        },
+        "E2_plus_RandProj32_LGBM": {
+          "all": {
+            "MAE": 0.6832,
+            "RMSE": 0.9283,
+            "MSE": 0.8618,
+            "R": 0.0886,
+            "R2": -0.194,
+            "Spearman": 0.1062
+          },
+          "conflict_excluded_sd_le_05": {
+            "MAE": 0.6828,
+            "RMSE": 0.9281,
+            "MSE": 0.8614,
+            "R": 0.0866,
+            "R2": -0.195,
+            "Spearman": 0.1055
+          }
+        }
+      }
+    },
+    "fold_sae_diagnostics": {
+      "R1_10Fold_CV_Clamped": [
+        {
+          "fold": 0,
+          "n_train": 6200,
+          "n_test": 689,
+          "sae_recon_r2": 0.9904,
+          "sae_dead_frac": 0.4531,
+          "top32_tr_mean_abs_r": 0.2085,
+          "pca32_explained_var": 0.918
+        },
+        {
+          "fold": 1,
+          "n_train": 6200,
+          "n_test": 689,
+          "sae_recon_r2": 0.9908,
+          "sae_dead_frac": 0.4502,
+          "top32_tr_mean_abs_r": 0.2094,
+          "pca32_explained_var": 0.9186
+        },
+        {
+          "fold": 2,
+          "n_train": 6200,
+          "n_test": 689,
+          "sae_recon_r2": 0.9906,
+          "sae_dead_frac": 0.4526,
+          "top32_tr_mean_abs_r": 0.2111,
+          "pca32_explained_var": 0.9184
+        },
+        {
+          "fold": 3,
+          "n_train": 6200,
+          "n_test": 689,
+          "sae_recon_r2": 0.9907,
+          "sae_dead_frac": 0.4351,
+          "top32_tr_mean_abs_r": 0.2057,
+          "pca32_explained_var": 0.9182
+        },
+        {
+          "fold": 4,
+          "n_train": 6200,
+          "n_test": 689,
+          "sae_recon_r2": 0.9907,
+          "sae_dead_frac": 0.459,
+          "top32_tr_mean_abs_r": 0.2075,
+          "pca32_explained_var": 0.919
+        },
+        {
+          "fold": 5,
+          "n_train": 6200,
+          "n_test": 689,
+          "sae_recon_r2": 0.9908,
+          "sae_dead_frac": 0.4448,
+          "top32_tr_mean_abs_r": 0.2127,
+          "pca32_explained_var": 0.9185
+        },
+        {
+          "fold": 6,
+          "n_train": 6200,
+          "n_test": 689,
+          "sae_recon_r2": 0.9908,
+          "sae_dead_frac": 0.4409,
+          "top32_tr_mean_abs_r": 0.2118,
+          "pca32_explained_var": 0.9189
+        },
+        {
+          "fold": 7,
+          "n_train": 6200,
+          "n_test": 689,
+          "sae_recon_r2": 0.9906,
+          "sae_dead_frac": 0.4497,
+          "top32_tr_mean_abs_r": 0.2048,
+          "pca32_explained_var": 0.9186
+        },
+        {
+          "fold": 8,
+          "n_train": 6200,
+          "n_test": 689,
+          "sae_recon_r2": 0.9907,
+          "sae_dead_frac": 0.4502,
+          "top32_tr_mean_abs_r": 0.2179,
+          "pca32_explained_var": 0.9192
+        },
+        {
+          "fold": 9,
+          "n_train": 6201,
+          "n_test": 688,
+          "sae_recon_r2": 0.9905,
+          "sae_dead_frac": 0.4478,
+          "top32_tr_mean_abs_r": 0.212,
+          "pca32_explained_var": 0.9188
+        }
+      ],
+      "R2_Hierarchical_OOD_Clamped": [
+        {
+          "fold": 0,
+          "n_train": 5511,
+          "n_test": 1378,
+          "sae_recon_r2": 0.9904,
+          "sae_dead_frac": 0.4595,
+          "top32_tr_mean_abs_r": 0.227,
+          "pca32_explained_var": 0.9216
+        },
+        {
+          "fold": 1,
+          "n_train": 5511,
+          "n_test": 1378,
+          "sae_recon_r2": 0.9898,
+          "sae_dead_frac": 0.4326,
+          "top32_tr_mean_abs_r": 0.2102,
+          "pca32_explained_var": 0.9107
+        },
+        {
+          "fold": 2,
+          "n_train": 5511,
+          "n_test": 1378,
+          "sae_recon_r2": 0.9911,
+          "sae_dead_frac": 0.4692,
+          "top32_tr_mean_abs_r": 0.2281,
+          "pca32_explained_var": 0.9256
+        },
+        {
+          "fold": 3,
+          "n_train": 5511,
+          "n_test": 1378,
+          "sae_recon_r2": 0.9917,
+          "sae_dead_frac": 0.4546,
+          "top32_tr_mean_abs_r": 0.2151,
+          "pca32_explained_var": 0.9228
+        },
+        {
+          "fold": 4,
+          "n_train": 5512,
+          "n_test": 1377,
+          "sae_recon_r2": 0.9928,
+          "sae_dead_frac": 0.4639,
+          "top32_tr_mean_abs_r": 0.1819,
+          "pca32_explained_var": 0.9276
+        }
+      ],
+      "R3_Leave_Source_Out_Clamped": [
+        {
+          "fold": 0,
+          "n_train": 3803,
+          "n_test": 3086,
+          "sae_recon_r2": 0.9865,
+          "sae_dead_frac": 0.4282,
+          "top32_tr_mean_abs_r": 0.2463,
+          "pca32_explained_var": 0.9147
+        },
+        {
+          "fold": 1,
+          "n_train": 5371,
+          "n_test": 1518,
+          "sae_recon_r2": 0.9884,
+          "sae_dead_frac": 0.4229,
+          "top32_tr_mean_abs_r": 0.2162,
+          "pca32_explained_var": 0.9048
+        },
+        {
+          "fold": 2,
+          "n_train": 6011,
+          "n_test": 878,
+          "sae_recon_r2": 0.9943,
+          "sae_dead_frac": 0.4551,
+          "top32_tr_mean_abs_r": 0.1683,
+          "pca32_explained_var": 0.9251
+        },
+        {
+          "fold": 3,
+          "n_train": 6185,
+          "n_test": 704,
+          "sae_recon_r2": 0.9902,
+          "sae_dead_frac": 0.4761,
+          "top32_tr_mean_abs_r": 0.2281,
+          "pca32_explained_var": 0.9244
+        },
+        {
+          "fold": 4,
+          "n_train": 6186,
+          "n_test": 703,
+          "sae_recon_r2": 0.9929,
+          "sae_dead_frac": 0.5327,
+          "top32_tr_mean_abs_r": 0.2291,
+          "pca32_explained_var": 0.9396
+        }
+      ]
+    },
+    "bootstrap_comparisons": {
+      "R1_10Fold_CV_Clamped": {
+        "SAE32_vs_E2": {
+          "delta_MAE": {
+            "mean": 0.0019,
+            "ci95": [
+              -0.0002,
+              0.004
+            ],
+            "p_value": 0.08
+          },
+          "delta_RMSE": {
+            "mean": 0.0032,
+            "ci95": [
+              0.0003,
+              0.0062
+            ],
+            "p_value": 0.031
+          },
+          "delta_R2": {
+            "mean": -0.0042,
+            "ci95": [
+              -0.0082,
+              -0.0004
+            ],
+            "p_value": 0.031
+          }
+        },
+        "SAE32_vs_RawPCA32_ZeroSAE": {
+          "delta_MAE": {
+            "mean": -0.0105,
+            "ci95": [
+              -0.0135,
+              -0.0077
+            ],
+            "p_value": 0.0
+          },
+          "delta_RMSE": {
+            "mean": -0.0121,
+            "ci95": [
+              -0.016,
+              -0.008
+            ],
+            "p_value": 0.0
+          },
+          "delta_R2": {
+            "mean": 0.0164,
+            "ci95": [
+              0.0109,
+              0.0216
+            ],
+            "p_value": 0.0
+          }
+        },
+        "SAE32_vs_RandProj32_Matched": {
+          "delta_MAE": {
+            "mean": -0.0124,
+            "ci95": [
+              -0.0153,
+              -0.0094
+            ],
+            "p_value": 0.0
+          },
+          "delta_RMSE": {
+            "mean": -0.0167,
+            "ci95": [
+              -0.0209,
+              -0.0125
+            ],
+            "p_value": 0.0
+          },
+          "delta_R2": {
+            "mean": 0.0226,
+            "ci95": [
+              0.0168,
+              0.0284
+            ],
+            "p_value": 0.0
+          }
+        },
+        "RawPCA32_vs_E2": {
+          "delta_MAE": {
+            "mean": 0.0124,
+            "ci95": [
+              0.0091,
+              0.0157
+            ],
+            "p_value": 0.0
+          },
+          "delta_RMSE": {
+            "mean": 0.0153,
+            "ci95": [
+              0.0105,
+              0.0205
+            ],
+            "p_value": 0.0
+          },
+          "delta_R2": {
+            "mean": -0.0206,
+            "ci95": [
+              -0.0274,
+              -0.0142
+            ],
+            "p_value": 0.0
+          }
+        },
+        "RandProj32_vs_E2": {
+          "delta_MAE": {
+            "mean": 0.0142,
+            "ci95": [
+              0.0111,
+              0.0174
+            ],
+            "p_value": 0.0
+          },
+          "delta_RMSE": {
+            "mean": 0.0199,
+            "ci95": [
+              0.015,
+              0.0248
+            ],
+            "p_value": 0.0
+          },
+          "delta_R2": {
+            "mean": -0.0268,
+            "ci95": [
+              -0.0338,
+              -0.0202
+            ],
+            "p_value": 0.0
+          }
+        }
+      },
+      "R2_Hierarchical_OOD_Clamped": {
+        "SAE32_vs_E2": {
+          "delta_MAE": {
+            "mean": 0.0016,
+            "ci95": [
+              -0.0015,
+              0.0048
+            ],
+            "p_value": 0.307
+          },
+          "delta_RMSE": {
+            "mean": -0.0005,
+            "ci95": [
+              -0.0044,
+              0.003
+            ],
+            "p_value": 0.798
+          },
+          "delta_R2": {
+            "mean": 0.0009,
+            "ci95": [
+              -0.0056,
+              0.0081
+            ],
+            "p_value": 0.798
+          }
+        },
+        "SAE32_vs_RawPCA32_ZeroSAE": {
+          "delta_MAE": {
+            "mean": -0.0108,
+            "ci95": [
+              -0.0149,
+              -0.0067
+            ],
+            "p_value": 0.0
+          },
+          "delta_RMSE": {
+            "mean": -0.0085,
+            "ci95": [
+              -0.0133,
+              -0.0037
+            ],
+            "p_value": 0.002
+          },
+          "delta_R2": {
+            "mean": 0.0158,
+            "ci95": [
+              0.0069,
+              0.0246
+            ],
+            "p_value": 0.002
+          }
+        },
+        "SAE32_vs_RandProj32_Matched": {
+          "delta_MAE": {
+            "mean": -0.0097,
+            "ci95": [
+              -0.0139,
+              -0.0058
+            ],
+            "p_value": 0.0
+          },
+          "delta_RMSE": {
+            "mean": -0.0092,
+            "ci95": [
+              -0.0143,
+              -0.0041
+            ],
+            "p_value": 0.0
+          },
+          "delta_R2": {
+            "mean": 0.0171,
+            "ci95": [
+              0.0076,
+              0.0263
+            ],
+            "p_value": 0.0
+          }
+        },
+        "RawPCA32_vs_E2": {
+          "delta_MAE": {
+            "mean": 0.0124,
+            "ci95": [
+              0.0084,
+              0.0165
+            ],
+            "p_value": 0.0
+          },
+          "delta_RMSE": {
+            "mean": 0.008,
+            "ci95": [
+              0.0033,
+              0.0129
+            ],
+            "p_value": 0.002
+          },
+          "delta_R2": {
+            "mean": -0.0149,
+            "ci95": [
+              -0.0238,
+              -0.0061
+            ],
+            "p_value": 0.002
+          }
+        },
+        "RandProj32_vs_E2": {
+          "delta_MAE": {
+            "mean": 0.0114,
+            "ci95": [
+              0.0073,
+              0.0156
+            ],
+            "p_value": 0.0
+          },
+          "delta_RMSE": {
+            "mean": 0.0087,
+            "ci95": [
+              0.0038,
+              0.0136
+            ],
+            "p_value": 0.001
+          },
+          "delta_R2": {
+            "mean": -0.0161,
+            "ci95": [
+              -0.0251,
+              -0.007
+            ],
+            "p_value": 0.001
+          }
+        }
+      },
+      "R3_Leave_Source_Out_Clamped": {
+        "SAE32_vs_E2": {
+          "delta_MAE": {
+            "mean": -0.0104,
+            "ci95": [
+              -0.0136,
+              -0.0072
+            ],
+            "p_value": 0.0
+          },
+          "delta_RMSE": {
+            "mean": -0.0133,
+            "ci95": [
+              -0.017,
+              -0.0097
+            ],
+            "p_value": 0.0
+          },
+          "delta_R2": {
+            "mean": 0.0334,
+            "ci95": [
+              0.0241,
+              0.0426
+            ],
+            "p_value": 0.0
+          }
+        },
+        "SAE32_vs_RawPCA32_ZeroSAE": {
+          "delta_MAE": {
+            "mean": -0.0151,
+            "ci95": [
+              -0.0197,
+              -0.0104
+            ],
+            "p_value": 0.0
+          },
+          "delta_RMSE": {
+            "mean": -0.0184,
+            "ci95": [
+              -0.0238,
+              -0.013
+            ],
+            "p_value": 0.0
+          },
+          "delta_R2": {
+            "mean": 0.0462,
+            "ci95": [
+              0.0328,
+              0.0591
+            ],
+            "p_value": 0.0
+          }
+        },
+        "SAE32_vs_RandProj32_Matched": {
+          "delta_MAE": {
+            "mean": -0.023,
+            "ci95": [
+              -0.0273,
+              -0.0188
+            ],
+            "p_value": 0.0
+          },
+          "delta_RMSE": {
+            "mean": -0.03,
+            "ci95": [
+              -0.0351,
+              -0.025
+            ],
+            "p_value": 0.0
+          },
+          "delta_R2": {
+            "mean": 0.076,
+            "ci95": [
+              0.0635,
+              0.0891
+            ],
+            "p_value": 0.0
+          }
+        },
+        "RawPCA32_vs_E2": {
+          "delta_MAE": {
+            "mean": 0.0047,
+            "ci95": [
+              -0.0002,
+              0.0095
+            ],
+            "p_value": 0.057
+          },
+          "delta_RMSE": {
+            "mean": 0.0051,
+            "ci95": [
+              -0.0003,
+              0.0105
+            ],
+            "p_value": 0.063
+          },
+          "delta_R2": {
+            "mean": -0.0129,
+            "ci95": [
+              -0.0265,
+              0.0008
+            ],
+            "p_value": 0.063
+          }
+        },
+        "RandProj32_vs_E2": {
+          "delta_MAE": {
+            "mean": 0.0125,
+            "ci95": [
+              0.0083,
+              0.017
+            ],
+            "p_value": 0.0
+          },
+          "delta_RMSE": {
+            "mean": 0.0167,
+            "ci95": [
+              0.0117,
+              0.0217
+            ],
+            "p_value": 0.0
+          },
+          "delta_R2": {
+            "mean": -0.0427,
+            "ci95": [
+              -0.0556,
+              -0.03
+            ],
+            "p_value": 0.0
+          }
+        }
+      }
+    },
+    "r4_cliffs": {
+      "R1_10Fold_CV_Clamped": {
+        "E2_LGBM_Chiral_PhysChem": {
+          "all_mmps": {
+            "n": 2850764,
+            "delta_MAE": 0.5022,
+            "delta_RMSE": 0.7276,
+            "dir_acc_pct": 78.74,
+            "spearman": 0.7229
+          },
+          "activity_cliffs_ge1": {
+            "n": 707846,
+            "delta_MAE": 0.9041,
+            "delta_RMSE": 1.1845,
+            "dir_acc_pct": 90.34,
+            "spearman": 0.7096
+          },
+          "stereoisomer_pairs": {
+            "n": 78890,
+            "delta_MAE": 0.4367,
+            "delta_RMSE": 0.6478,
+            "dir_acc_pct": 69.77,
+            "spearman": 0.5299
+          },
+          "stereoisomer_cliffs_ge1": {
+            "n": 11222,
+            "delta_MAE": 1.128,
+            "delta_RMSE": 1.3706,
+            "dir_acc_pct": 79.52,
+            "spearman": 0.4853
+          }
+        },
+        "E2_plus_SAE32_LGBM": {
+          "all_mmps": {
+            "n": 2850764,
+            "delta_MAE": 0.5066,
+            "delta_RMSE": 0.7344,
+            "dir_acc_pct": 78.55,
+            "spearman": 0.7181
+          },
+          "activity_cliffs_ge1": {
+            "n": 707846,
+            "delta_MAE": 0.911,
+            "delta_RMSE": 1.1964,
+            "dir_acc_pct": 90.03,
+            "spearman": 0.703
+          },
+          "stereoisomer_pairs": {
+            "n": 78890,
+            "delta_MAE": 0.439,
+            "delta_RMSE": 0.6535,
+            "dir_acc_pct": 69.77,
+            "spearman": 0.5271
+          },
+          "stereoisomer_cliffs_ge1": {
+            "n": 11222,
+            "delta_MAE": 1.1322,
+            "delta_RMSE": 1.3822,
+            "dir_acc_pct": 79.16,
+            "spearman": 0.4726
+          }
+        },
+        "E2_plus_RawPCA32_LGBM": {
+          "all_mmps": {
+            "n": 2850764,
+            "delta_MAE": 0.5165,
+            "delta_RMSE": 0.7468,
+            "dir_acc_pct": 77.99,
+            "spearman": 0.7049
+          },
+          "activity_cliffs_ge1": {
+            "n": 707846,
+            "delta_MAE": 0.9305,
+            "delta_RMSE": 1.2163,
+            "dir_acc_pct": 89.45,
+            "spearman": 0.6943
+          },
+          "stereoisomer_pairs": {
+            "n": 78890,
+            "delta_MAE": 0.4452,
+            "delta_RMSE": 0.6615,
+            "dir_acc_pct": 69.01,
+            "spearman": 0.5088
+          },
+          "stereoisomer_cliffs_ge1": {
+            "n": 11222,
+            "delta_MAE": 1.156,
+            "delta_RMSE": 1.4029,
+            "dir_acc_pct": 78.47,
+            "spearman": 0.4492
+          }
+        },
+        "E2_plus_RandProj32_LGBM": {
+          "all_mmps": {
+            "n": 2850764,
+            "delta_MAE": 0.5218,
+            "delta_RMSE": 0.7564,
+            "dir_acc_pct": 77.89,
+            "spearman": 0.6999
+          },
+          "activity_cliffs_ge1": {
+            "n": 707846,
+            "delta_MAE": 0.9333,
+            "delta_RMSE": 1.2257,
+            "dir_acc_pct": 89.16,
+            "spearman": 0.6871
+          },
+          "stereoisomer_pairs": {
+            "n": 78890,
+            "delta_MAE": 0.4492,
+            "delta_RMSE": 0.6684,
+            "dir_acc_pct": 68.9,
+            "spearman": 0.5035
+          },
+          "stereoisomer_cliffs_ge1": {
+            "n": 11222,
+            "delta_MAE": 1.1528,
+            "delta_RMSE": 1.4104,
+            "dir_acc_pct": 78.5,
+            "spearman": 0.4415
+          }
+        }
+      },
+      "R2_Hierarchical_OOD_Clamped": {
+        "E2_LGBM_Chiral_PhysChem": {
+          "all_mmps": {
+            "n": 2850764,
+            "delta_MAE": 0.6387,
+            "delta_RMSE": 0.8733,
+            "dir_acc_pct": 69.3,
+            "spearman": 0.5128
+          },
+          "activity_cliffs_ge1": {
+            "n": 707846,
+            "delta_MAE": 1.2609,
+            "delta_RMSE": 1.4665,
+            "dir_acc_pct": 80.67,
+            "spearman": 0.5826
+          },
+          "stereoisomer_pairs": {
+            "n": 78890,
+            "delta_MAE": 0.517,
+            "delta_RMSE": 0.718,
+            "dir_acc_pct": 58.18,
+            "spearman": 0.2262
+          },
+          "stereoisomer_cliffs_ge1": {
+            "n": 11222,
+            "delta_MAE": 1.4198,
+            "delta_RMSE": 1.5287,
+            "dir_acc_pct": 64.16,
+            "spearman": 0.3107
+          }
+        },
+        "E2_plus_SAE32_LGBM": {
+          "all_mmps": {
+            "n": 2850764,
+            "delta_MAE": 0.6335,
+            "delta_RMSE": 0.8669,
+            "dir_acc_pct": 69.69,
+            "spearman": 0.5232
+          },
+          "activity_cliffs_ge1": {
+            "n": 707846,
+            "delta_MAE": 1.2421,
+            "delta_RMSE": 1.4496,
+            "dir_acc_pct": 81.18,
+            "spearman": 0.5963
+          },
+          "stereoisomer_pairs": {
+            "n": 78890,
+            "delta_MAE": 0.5201,
+            "delta_RMSE": 0.7211,
+            "dir_acc_pct": 57.61,
+            "spearman": 0.2107
+          },
+          "stereoisomer_cliffs_ge1": {
+            "n": 11222,
+            "delta_MAE": 1.4223,
+            "delta_RMSE": 1.5298,
+            "dir_acc_pct": 63.66,
+            "spearman": 0.3117
+          }
+        },
+        "E2_plus_RawPCA32_LGBM": {
+          "all_mmps": {
+            "n": 2850764,
+            "delta_MAE": 0.6406,
+            "delta_RMSE": 0.8822,
+            "dir_acc_pct": 68.42,
+            "spearman": 0.4889
+          },
+          "activity_cliffs_ge1": {
+            "n": 707846,
+            "delta_MAE": 1.3339,
+            "delta_RMSE": 1.5212,
+            "dir_acc_pct": 79.29,
+            "spearman": 0.552
+          },
+          "stereoisomer_pairs": {
+            "n": 78890,
+            "delta_MAE": 0.5157,
+            "delta_RMSE": 0.7181,
+            "dir_acc_pct": 57.2,
+            "spearman": 0.1963
+          },
+          "stereoisomer_cliffs_ge1": {
+            "n": 11222,
+            "delta_MAE": 1.4499,
+            "delta_RMSE": 1.5479,
+            "dir_acc_pct": 63.39,
+            "spearman": 0.2976
+          }
+        },
+        "E2_plus_RandProj32_LGBM": {
+          "all_mmps": {
+            "n": 2850764,
+            "delta_MAE": 0.642,
+            "delta_RMSE": 0.8834,
+            "dir_acc_pct": 68.04,
+            "spearman": 0.4842
+          },
+          "activity_cliffs_ge1": {
+            "n": 707846,
+            "delta_MAE": 1.3424,
+            "delta_RMSE": 1.526,
+            "dir_acc_pct": 79.03,
+            "spearman": 0.5528
+          },
+          "stereoisomer_pairs": {
+            "n": 78890,
+            "delta_MAE": 0.518,
+            "delta_RMSE": 0.7216,
+            "dir_acc_pct": 56.85,
+            "spearman": 0.1814
+          },
+          "stereoisomer_cliffs_ge1": {
+            "n": 11222,
+            "delta_MAE": 1.4535,
+            "delta_RMSE": 1.554,
+            "dir_acc_pct": 61.96,
+            "spearman": 0.2685
+          }
+        }
+      },
+      "R3_Leave_Source_Out_Clamped": {
+        "E2_LGBM_Chiral_PhysChem": {
+          "all_mmps": {
+            "n": 2850764,
+            "delta_MAE": 0.6836,
+            "delta_RMSE": 0.9328,
+            "dir_acc_pct": 63.68,
+            "spearman": 0.373
+          },
+          "activity_cliffs_ge1": {
+            "n": 707846,
+            "delta_MAE": 1.4736,
+            "delta_RMSE": 1.6321,
+            "dir_acc_pct": 72.76,
+            "spearman": 0.4463
+          },
+          "stereoisomer_pairs": {
+            "n": 78890,
+            "delta_MAE": 0.5424,
+            "delta_RMSE": 0.7499,
+            "dir_acc_pct": 52.52,
+            "spearman": 0.0646
+          },
+          "stereoisomer_cliffs_ge1": {
+            "n": 11222,
+            "delta_MAE": 1.5036,
+            "delta_RMSE": 1.6028,
+            "dir_acc_pct": 53.99,
+            "spearman": 0.1035
+          }
+        },
+        "E2_plus_SAE32_LGBM": {
+          "all_mmps": {
+            "n": 2850764,
+            "delta_MAE": 0.6816,
+            "delta_RMSE": 0.9288,
+            "dir_acc_pct": 63.65,
+            "spearman": 0.3758
+          },
+          "activity_cliffs_ge1": {
+            "n": 707846,
+            "delta_MAE": 1.4836,
+            "delta_RMSE": 1.6321,
+            "dir_acc_pct": 73.39,
+            "spearman": 0.4639
+          },
+          "stereoisomer_pairs": {
+            "n": 78890,
+            "delta_MAE": 0.5384,
+            "delta_RMSE": 0.744,
+            "dir_acc_pct": 53.08,
+            "spearman": 0.0747
+          },
+          "stereoisomer_cliffs_ge1": {
+            "n": 11222,
+            "delta_MAE": 1.4971,
+            "delta_RMSE": 1.5938,
+            "dir_acc_pct": 57.61,
+            "spearman": 0.1552
+          }
+        },
+        "E2_plus_RawPCA32_LGBM": {
+          "all_mmps": {
+            "n": 2850764,
+            "delta_MAE": 0.6939,
+            "delta_RMSE": 0.9452,
+            "dir_acc_pct": 62.2,
+            "spearman": 0.3341
+          },
+          "activity_cliffs_ge1": {
+            "n": 707846,
+            "delta_MAE": 1.5241,
+            "delta_RMSE": 1.6677,
+            "dir_acc_pct": 71.24,
+            "spearman": 0.4122
+          },
+          "stereoisomer_pairs": {
+            "n": 78890,
+            "delta_MAE": 0.527,
+            "delta_RMSE": 0.7348,
+            "dir_acc_pct": 53.36,
+            "spearman": 0.0894
+          },
+          "stereoisomer_cliffs_ge1": {
+            "n": 11222,
+            "delta_MAE": 1.4973,
+            "delta_RMSE": 1.5929,
+            "dir_acc_pct": 58.42,
+            "spearman": 0.1605
+          }
+        },
+        "E2_plus_RandProj32_LGBM": {
+          "all_mmps": {
+            "n": 2850764,
+            "delta_MAE": 0.6977,
+            "delta_RMSE": 0.9488,
+            "dir_acc_pct": 61.29,
+            "spearman": 0.3208
+          },
+          "activity_cliffs_ge1": {
+            "n": 707846,
+            "delta_MAE": 1.5158,
+            "delta_RMSE": 1.6663,
+            "dir_acc_pct": 69.95,
+            "spearman": 0.3983
+          },
+          "stereoisomer_pairs": {
+            "n": 78890,
+            "delta_MAE": 0.5296,
+            "delta_RMSE": 0.7377,
+            "dir_acc_pct": 53.44,
+            "spearman": 0.087
+          },
+          "stereoisomer_cliffs_ge1": {
+            "n": 11222,
+            "delta_MAE": 1.5045,
+            "delta_RMSE": 1.5989,
+            "dir_acc_pct": 58.7,
+            "spearman": 0.1455
+          }
+        }
+      }
+    }
+  }
+}

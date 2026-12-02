@@ -1,0 +1,68 @@
+{
+  "timestamp_utc": "2026-11-25T18:28:21.521526+00:00",
+  "elapsed_seconds": 196.16,
+  "raw_file": "CycPeptMPDB_Peptide_All.csv",
+  "raw_sha256": "16d09a19e1a7251f165fdaf89992a878028268a032ca0279269bf6aecf58c2cb",
+  "raw_rows": 7451,
+  "valid_smiles_rows": 7451,
+  "failed_smiles_rows": 0,
+  "assay_entry_counts": {
+    "PAMPA": 6941,
+    "Caco2": 649,
+    "MDCK": 40,
+    "RRCK": 186
+  },
+  "pampa_raw_rows": 6941,
+  "pampa_unique_canonical": 6889,
+  "pampa_unique_connectivity": 2350,
+  "pampa_duplicate_rows_collapsed": 52,
+  "pampa_multi_entry_peptides": 40,
+  "pampa_high_conflict_sd_gt_05": 12,
+  "pampa_interlab_sd_mean_over_replicates": 0.3617,
+  "pampa_interlab_sd_median_over_replicates": 0.1945,
+  "pampa_censored_le_neg8": 333,
+  "pampa_unmeasured_neg10": 240,
+  "pampa_gt_neg4": 1,
+  "pampa_mw_min": 342.44,
+  "pampa_mw_max": 1777.74,
+  "pampa_heavy_atoms_max": 127,
+  "r1_legacy": {
+    "ks_test_size": 344,
+    "val_cal_size": 344,
+    "train_core_size": 5513
+  },
+  "r2_scaffold_ood": {
+    "n_clusters": 31,
+    "largest_cluster_size": 6009,
+    "singleton_clusters": 7,
+    "fold_sizes": [
+      6009,
+      341,
+      180,
+      180,
+      179
+    ],
+    "nn_tanimoto_mean": 0.6872217921881184,
+    "nn_tanimoto_median": 0.6909090909090909,
+    "nn_tanimoto_p90": 0.8904109589041096,
+    "nn_tanimoto_max": 0.9814814814814815,
+    "frac_test_le_040": 0.002177384235738133,
+    "frac_test_le_050": 0.1683843808970823
+  },
+  "r3_leave_source_out": {
+    "n_unique_sources": 35,
+    "fold_sizes": [
+      3086,
+      1518,
+      878,
+      704,
+      703
+    ]
+  },
+  "r4_mmp_cliffs": {
+    "total_same_source_mmps": 2850764,
+    "activity_cliffs_ge_1log": 707846,
+    "stereoisomer_pairs": 78890,
+    "stereoisomer_cliffs_ge_1log": 11222
+  }
+}

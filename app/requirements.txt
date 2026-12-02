@@ -1,0 +1,12 @@
+streamlit>=1.38.0
+plotly>=5.22.0
+lightgbm>=4.3.0
+rdkit>=2024.3.1
+scikit-learn>=1.4.0
+joblib>=1.4.0
+pandas>=2.2.0
+numpy>=1.26.0
+scipy==1.15.3
+econml>=0.15.0
+dowhy>=0.12
+Pillow>=10.0.0

@@ -1,0 +1,144 @@
+{
+  "n_peptides": 6889,
+  "n_confounders_base": 20,
+  "pampa_direct_bundles": {
+    "r_ge_015": {
+      "n_switches": 50,
+      "r_logp": 0.5687,
+      "r2_logp": 0.3233
+    },
+    "r_ge_020": {
+      "n_switches": 17,
+      "r_logp": 0.4923,
+      "r2_logp": 0.2424
+    },
+    "all_2048": {
+      "n_switches": 1187,
+      "r_logp": 0.6645,
+      "r2_logp": 0.4022
+    }
+  },
+  "bundle_metadata": {
+    "S_NMe": {
+      "n_switches": 59,
+      "oof_r_concept": 0.9585,
+      "oof_r2_concept": 0.9187
+    },
+    "S_NH": {
+      "n_switches": 46,
+      "oof_r_concept": 0.9345,
+      "oof_r2_concept": 0.8732
+    },
+    "S_DL": {
+      "n_switches": 33,
+      "oof_r_concept": 0.535,
+      "oof_r2_concept": 0.2862
+    }
+  },
+  "causal_circuit_tests": {
+    "S_NMe_given_W": {
+      "dowhy_ate": 0.4176,
+      "dowhy_ci95": [
+        0.3751,
+        0.4601
+      ],
+      "dowhy_p": 1.080368909666786e-80,
+      "econml_dml_ate": 0.1298,
+      "econml_dml_ci95": [
+        0.07,
+        0.1896
+      ],
+      "econml_dml_p": 2.1082802484123995e-05,
+      "placebo_ate": 0.0033,
+      "placebo_p": 0.3573,
+      "placebo_passed": true
+    },
+    "S_NH_given_W": {
+      "dowhy_ate": -0.2475,
+      "dowhy_ci95": [
+        -0.2724,
+        -0.2225
+      ],
+      "dowhy_p": 4.286673741476548e-82,
+      "econml_dml_ate": -0.0648,
+      "econml_dml_ci95": [
+        -0.1056,
+        -0.0241
+      ],
+      "econml_dml_p": 0.0018286020333551298,
+      "placebo_ate": -0.0016,
+      "placebo_p": 0.4295,
+      "placebo_passed": true
+    },
+    "S_DL_given_W": {
+      "dowhy_ate": -0.0111,
+      "dowhy_ci95": [
+        -0.0618,
+        0.0397
+      ],
+      "dowhy_p": 0.6691949503408107,
+      "econml_dml_ate": -0.0001,
+      "econml_dml_ci95": [
+        -0.047,
+        0.0468
+      ],
+      "econml_dml_p": 0.9977753757411345,
+      "placebo_ate": -0.002,
+      "placebo_p": 0.3929,
+      "placebo_passed": true
+    },
+    "S_PAMPA15_given_W": {
+      "dowhy_ate": 0.4083,
+      "dowhy_ci95": [
+        0.3864,
+        0.4302
+      ],
+      "dowhy_p": 5.21872205337813e-267,
+      "econml_dml_ate": 0.2036,
+      "econml_dml_ci95": [
+        0.1672,
+        0.2399
+      ],
+      "econml_dml_p": 5.507607228415722e-28,
+      "placebo_ate": 0.0035,
+      "placebo_p": 0.3625,
+      "placebo_passed": true
+    }
+  },
+  "incremental_mediation_tests": {
+    "S_NMe_beyond_raw_NMe": {
+      "dowhy_ate": 0.1995,
+      "dowhy_ci95": [
+        0.1344,
+        0.2646
+      ],
+      "dowhy_p": 1.9445418583183666e-09,
+      "econml_dml_ate": 0.1242,
+      "econml_dml_ci95": [
+        0.0152,
+        0.2332
+      ],
+      "econml_dml_p": 0.02552532504185223,
+      "placebo_ate": 0.0035,
+      "placebo_p": 0.3464,
+      "placebo_passed": true
+    },
+    "S_NH_beyond_raw_NH": {
+      "dowhy_ate": -0.108,
+      "dowhy_ci95": [
+        -0.1593,
+        -0.0567
+      ],
+      "dowhy_p": 3.690879746609396e-05,
+      "econml_dml_ate": 0.0397,
+      "econml_dml_ci95": [
+        -0.0258,
+        0.1053
+      ],
+      "econml_dml_p": 0.23506856491868888,
+      "placebo_ate": -0.0015,
+      "placebo_p": 0.4374,
+      "placebo_passed": true
+    }
+  }
+}

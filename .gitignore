@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.joblib
+*.pt
+*.pth
+*.ckpt
+*.npz
+*.npy
+*.mp4
+*.docx
+*.pdf
+.DS_Store
+.ipynb_checkpoints/

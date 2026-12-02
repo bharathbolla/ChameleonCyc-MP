@@ -1,0 +1,861 @@
+{
+  "timestamp_utc": "2026-11-26T03:11:23.491106+00:00",
+  "gpu": "NVIDIA GeForce GTX 1080",
+  "pytorch_version": "2.5.1+cu118",
+  "hyperparams": {
+    "batch_size": 256,
+    "epochs": 40,
+    "loss": "SmoothL1Loss(beta=0.5)",
+    "target_range": [
+      -8.0,
+      -4.0
+    ],
+    "prediction_clamp": [
+      -8.0,
+      -4.0
+    ],
+    "inside_fold_scaler": "StandardScaler(CLM, ESM-2, 26 PhysChem)",
+    "n_bootstrap": 2000
+  },
+  "e2_best_comparators": {
+    "R1_10Fold_CV_Clamped": {
+      "model": "XGB_Chiral_PhysChem",
+      "metrics": {
+        "MAE": 0.3158,
+        "RMSE": 0.4756,
+        "MSE": 0.2262,
+        "R": 0.8286,
+        "R2": 0.6866,
+        "Spearman": 0.8491
+      },
+      "r4_cliffs": {
+        "all_mmps": {
+          "n": 2850764,
+          "delta_MAE": 0.4929,
+          "delta_RMSE": 0.7202,
+          "dir_acc_pct": 79.23,
+          "spearman": 0.7308
+        },
+        "activity_cliffs_ge1": {
+          "n": 707846,
+          "delta_MAE": 0.9152,
+          "delta_RMSE": 1.1856,
+          "dir_acc_pct": 90.69,
+          "spearman": 0.715
+        },
+        "stereoisomer_pairs": {
+          "n": 78890,
+          "delta_MAE": 0.4317,
+          "delta_RMSE": 0.6412,
+          "dir_acc_pct": 69.91,
+          "spearman": 0.5367
+        },
+        "stereoisomer_cliffs_ge1": {
+          "n": 11222,
+          "delta_MAE": 1.141,
+          "delta_RMSE": 1.3657,
+          "dir_acc_pct": 80.17,
+          "spearman": 0.5016
+        }
+      }
+    },
+    "R2_Hierarchical_OOD_Clamped": {
+      "model": "LGBM_Chiral_PhysChem",
+      "metrics": {
+        "MAE": 0.4814,
+        "RMSE": 0.6664,
+        "MSE": 0.4441,
+        "R": 0.6236,
+        "R2": 0.3848,
+        "Spearman": 0.6457
+      },
+      "r4_cliffs": {
+        "all_mmps": {
+          "n": 2850764,
+          "delta_MAE": 0.6387,
+          "delta_RMSE": 0.8733,
+          "dir_acc_pct": 69.3,
+          "spearman": 0.5128
+        },
+        "activity_cliffs_ge1": {
+          "n": 707846,
+          "delta_MAE": 1.2609,
+          "delta_RMSE": 1.4665,
+          "dir_acc_pct": 80.67,
+          "spearman": 0.5826
+        },
+        "stereoisomer_pairs": {
+          "n": 78890,
+          "delta_MAE": 0.517,
+          "delta_RMSE": 0.718,
+          "dir_acc_pct": 58.18,
+          "spearman": 0.2262
+        },
+        "stereoisomer_cliffs_ge1": {
+          "n": 11222,
+          "delta_MAE": 1.4198,
+          "delta_RMSE": 1.5287,
+          "dir_acc_pct": 64.16,
+          "spearman": 0.3107
+        }
+      }
+    },
+    "R3_Leave_Source_Out_Clamped": {
+      "model": "RF_NonChiral_FP",
+      "metrics": {
+        "MAE": 0.6245,
+        "RMSE": 0.8482,
+        "MSE": 0.7194,
+        "R": 0.188,
+        "R2": 0.0033,
+        "Spearman": 0.2096
+      },
+      "r4_cliffs": {
+        "all_mmps": {
+          "n": 2850764,
+          "delta_MAE": 0.6491,
+          "delta_RMSE": 0.9046,
+          "dir_acc_pct": 66.24,
+          "spearman": 0.467
+        },
+        "activity_cliffs_ge1": {
+          "n": 707846,
+          "delta_MAE": 1.4814,
+          "delta_RMSE": 1.628,
+          "dir_acc_pct": 77.36,
+          "spearman": 0.5126
+        },
+        "stereoisomer_pairs": {
+          "n": 78890,
+          "delta_MAE": 0.5186,
+          "delta_RMSE": 0.7304,
+          "dir_acc_pct": 0.0,
+          "spearman": NaN
+        },
+        "stereoisomer_cliffs_ge1": {
+          "n": 11222,
+          "delta_MAE": 1.5238,
+          "delta_RMSE": 1.6103,
+          "dir_acc_pct": 0.0,
+          "spearman": NaN
+        }
+      }
+    }
+  },
+  "regimes": {
+    "R1_10Fold_CV_Clamped": {
+      "Neural_GatedCrossModal": {
+        "all": {
+          "MAE": 0.3395,
+          "RMSE": 0.4972,
+          "MSE": 0.2472,
+          "R": 0.8224,
+          "R2": 0.6575,
+          "Spearman": 0.8419
+        },
+        "conflict_excluded_sd_le_05": {
+          "MAE": 0.3388,
+          "RMSE": 0.496,
+          "MSE": 0.2461,
+          "R": 0.8232,
+          "R2": 0.6586,
+          "Spearman": 0.8424
+        }
+      },
+      "Neural_CosineResidual_MLP": {
+        "all": {
+          "MAE": 0.3243,
+          "RMSE": 0.4941,
+          "MSE": 0.2441,
+          "R": 0.821,
+          "R2": 0.6618,
+          "Spearman": 0.8447
+        },
+        "conflict_excluded_sd_le_05": {
+          "MAE": 0.3234,
+          "RMSE": 0.4927,
+          "MSE": 0.2427,
+          "R": 0.8218,
+          "R2": 0.6632,
+          "Spearman": 0.8452
+        }
+      },
+      "Neural_PureDualLM_OOD": {
+        "all": {
+          "MAE": 0.4682,
+          "RMSE": 0.5949,
+          "MSE": 0.3539,
+          "R": 0.7775,
+          "R2": 0.5097,
+          "Spearman": 0.7911
+        },
+        "conflict_excluded_sd_le_05": {
+          "MAE": 0.4681,
+          "RMSE": 0.5946,
+          "MSE": 0.3536,
+          "R": 0.7775,
+          "R2": 0.5095,
+          "Spearman": 0.7912
+        }
+      }
+    },
+    "R2_Hierarchical_OOD_Clamped": {
+      "Neural_GatedCrossModal": {
+        "all": {
+          "MAE": 0.5013,
+          "RMSE": 0.6906,
+          "MSE": 0.4769,
+          "R": 0.6092,
+          "R2": 0.3393,
+          "Spearman": 0.6407
+        },
+        "conflict_excluded_sd_le_05": {
+          "MAE": 0.5005,
+          "RMSE": 0.6894,
+          "MSE": 0.4753,
+          "R": 0.61,
+          "R2": 0.3406,
+          "Spearman": 0.6419
+        }
+      },
+      "Neural_CosineResidual_MLP": {
+        "all": {
+          "MAE": 0.5175,
+          "RMSE": 0.7336,
+          "MSE": 0.5382,
+          "R": 0.5816,
+          "R2": 0.2544,
+          "Spearman": 0.6125
+        },
+        "conflict_excluded_sd_le_05": {
+          "MAE": 0.5171,
+          "RMSE": 0.7331,
+          "MSE": 0.5374,
+          "R": 0.5815,
+          "R2": 0.2544,
+          "Spearman": 0.6132
+        }
+      },
+      "Neural_PureDualLM_OOD": {
+        "all": {
+          "MAE": 0.5866,
+          "RMSE": 0.7562,
+          "MSE": 0.5718,
+          "R": 0.5501,
+          "R2": 0.2078,
+          "Spearman": 0.5676
+        },
+        "conflict_excluded_sd_le_05": {
+          "MAE": 0.586,
+          "RMSE": 0.7555,
+          "MSE": 0.5707,
+          "R": 0.5507,
+          "R2": 0.2082,
+          "Spearman": 0.5688
+        }
+      }
+    },
+    "R3_Leave_Source_Out_Clamped": {
+      "Neural_GatedCrossModal": {
+        "all": {
+          "MAE": 0.7215,
+          "RMSE": 0.949,
+          "MSE": 0.9006,
+          "R": 0.1718,
+          "R2": -0.2477,
+          "Spearman": 0.153
+        },
+        "conflict_excluded_sd_le_05": {
+          "MAE": 0.7211,
+          "RMSE": 0.9488,
+          "MSE": 0.9001,
+          "R": 0.17,
+          "R2": -0.2488,
+          "Spearman": 0.1513
+        }
+      },
+      "Neural_CosineResidual_MLP": {
+        "all": {
+          "MAE": 0.8302,
+          "RMSE": 1.073,
+          "MSE": 1.1514,
+          "R": 0.1597,
+          "R2": -0.5952,
+          "Spearman": 0.141
+        },
+        "conflict_excluded_sd_le_05": {
+          "MAE": 0.8302,
+          "RMSE": 1.0731,
+          "MSE": 1.1516,
+          "R": 0.1577,
+          "R2": -0.5977,
+          "Spearman": 0.1394
+        }
+      },
+      "Neural_PureDualLM_OOD": {
+        "all": {
+          "MAE": 0.7579,
+          "RMSE": 0.9912,
+          "MSE": 0.9825,
+          "R": 0.1683,
+          "R2": -0.3613,
+          "Spearman": 0.1873
+        },
+        "conflict_excluded_sd_le_05": {
+          "MAE": 0.7574,
+          "RMSE": 0.9908,
+          "MSE": 0.9816,
+          "R": 0.1673,
+          "R2": -0.3618,
+          "Spearman": 0.1875
+        }
+      }
+    }
+  },
+  "bootstrap_vs_e2_best": {
+    "R1_10Fold_CV_Clamped": {
+      "Neural_GatedCrossModal": {
+        "comparator": "XGB_Chiral_PhysChem",
+        "delta_MAE": {
+          "mean": 0.0238,
+          "ci95": [
+            0.0182,
+            0.029
+          ],
+          "p_value": 0.0
+        },
+        "delta_RMSE": {
+          "mean": 0.0217,
+          "ci95": [
+            0.0133,
+            0.03
+          ],
+          "p_value": 0.0
+        },
+        "delta_R2": {
+          "mean": -0.0293,
+          "ci95": [
+            -0.0408,
+            -0.0179
+          ],
+          "p_value": 0.0
+        }
+      },
+      "Neural_CosineResidual_MLP": {
+        "comparator": "XGB_Chiral_PhysChem",
+        "delta_MAE": {
+          "mean": 0.0084,
+          "ci95": [
+            0.0031,
+            0.0139
+          ],
+          "p_value": 0.003
+        },
+        "delta_RMSE": {
+          "mean": 0.0185,
+          "ci95": [
+            0.0102,
+            0.0268
+          ],
+          "p_value": 0.0
+        },
+        "delta_R2": {
+          "mean": -0.0248,
+          "ci95": [
+            -0.0362,
+            -0.0135
+          ],
+          "p_value": 0.0
+        }
+      },
+      "Neural_PureDualLM_OOD": {
+        "comparator": "XGB_Chiral_PhysChem",
+        "delta_MAE": {
+          "mean": 0.1525,
+          "ci95": [
+            0.1457,
+            0.1596
+          ],
+          "p_value": 0.0
+        },
+        "delta_RMSE": {
+          "mean": 0.1195,
+          "ci95": [
+            0.1096,
+            0.1305
+          ],
+          "p_value": 0.0
+        },
+        "delta_R2": {
+          "mean": -0.1773,
+          "ci95": [
+            -0.1942,
+            -0.1619
+          ],
+          "p_value": 0.0
+        }
+      }
+    },
+    "R2_Hierarchical_OOD_Clamped": {
+      "Neural_GatedCrossModal": {
+        "comparator": "LGBM_Chiral_PhysChem",
+        "delta_MAE": {
+          "mean": 0.0199,
+          "ci95": [
+            0.0131,
+            0.0268
+          ],
+          "p_value": 0.0
+        },
+        "delta_RMSE": {
+          "mean": 0.0242,
+          "ci95": [
+            0.0158,
+            0.033
+          ],
+          "p_value": 0.0
+        },
+        "delta_R2": {
+          "mean": -0.0454,
+          "ci95": [
+            -0.0626,
+            -0.0292
+          ],
+          "p_value": 0.0
+        }
+      },
+      "Neural_CosineResidual_MLP": {
+        "comparator": "LGBM_Chiral_PhysChem",
+        "delta_MAE": {
+          "mean": 0.0361,
+          "ci95": [
+            0.0273,
+            0.0444
+          ],
+          "p_value": 0.0
+        },
+        "delta_RMSE": {
+          "mean": 0.0673,
+          "ci95": [
+            0.0554,
+            0.0792
+          ],
+          "p_value": 0.0
+        },
+        "delta_R2": {
+          "mean": -0.1305,
+          "ci95": [
+            -0.1552,
+            -0.1057
+          ],
+          "p_value": 0.0
+        }
+      },
+      "Neural_PureDualLM_OOD": {
+        "comparator": "LGBM_Chiral_PhysChem",
+        "delta_MAE": {
+          "mean": 0.1053,
+          "ci95": [
+            0.0967,
+            0.1142
+          ],
+          "p_value": 0.0
+        },
+        "delta_RMSE": {
+          "mean": 0.0899,
+          "ci95": [
+            0.0793,
+            0.1007
+          ],
+          "p_value": 0.0
+        },
+        "delta_R2": {
+          "mean": -0.1772,
+          "ci95": [
+            -0.2007,
+            -0.155
+          ],
+          "p_value": 0.0
+        }
+      }
+    },
+    "R3_Leave_Source_Out_Clamped": {
+      "Neural_GatedCrossModal": {
+        "comparator": "RF_NonChiral_FP",
+        "delta_MAE": {
+          "mean": 0.0969,
+          "ci95": [
+            0.0867,
+            0.1068
+          ],
+          "p_value": 0.0
+        },
+        "delta_RMSE": {
+          "mean": 0.1009,
+          "ci95": [
+            0.0891,
+            0.1126
+          ],
+          "p_value": 0.0
+        },
+        "delta_R2": {
+          "mean": -0.2514,
+          "ci95": [
+            -0.2848,
+            -0.219
+          ],
+          "p_value": 0.0
+        }
+      },
+      "Neural_CosineResidual_MLP": {
+        "comparator": "RF_NonChiral_FP",
+        "delta_MAE": {
+          "mean": 0.2055,
+          "ci95": [
+            0.1925,
+            0.2191
+          ],
+          "p_value": 0.0
+        },
+        "delta_RMSE": {
+          "mean": 0.2249,
+          "ci95": [
+            0.209,
+            0.2409
+          ],
+          "p_value": 0.0
+        },
+        "delta_R2": {
+          "mean": -0.5989,
+          "ci95": [
+            -0.6504,
+            -0.5473
+          ],
+          "p_value": 0.0
+        }
+      },
+      "Neural_PureDualLM_OOD": {
+        "comparator": "RF_NonChiral_FP",
+        "delta_MAE": {
+          "mean": 0.1332,
+          "ci95": [
+            0.1219,
+            0.1448
+          ],
+          "p_value": 0.0
+        },
+        "delta_RMSE": {
+          "mean": 0.1429,
+          "ci95": [
+            0.1283,
+            0.1581
+          ],
+          "p_value": 0.0
+        },
+        "delta_R2": {
+          "mean": -0.3645,
+          "ci95": [
+            -0.4075,
+            -0.3233
+          ],
+          "p_value": 0.0
+        }
+      }
+    }
+  },
+  "r4_cliffs": {
+    "R1_10Fold_CV_Clamped": {
+      "Neural_GatedCrossModal": {
+        "all_mmps": {
+          "n": 2850764,
+          "delta_MAE": 0.5,
+          "delta_RMSE": 0.7309,
+          "dir_acc_pct": 78.36,
+          "spearman": 0.7172
+        },
+        "activity_cliffs_ge1": {
+          "n": 707846,
+          "delta_MAE": 0.9228,
+          "delta_RMSE": 1.2068,
+          "dir_acc_pct": 89.7,
+          "spearman": 0.7026
+        },
+        "stereoisomer_pairs": {
+          "n": 78890,
+          "delta_MAE": 0.4529,
+          "delta_RMSE": 0.6552,
+          "dir_acc_pct": 67.37,
+          "spearman": 0.4799
+        },
+        "stereoisomer_cliffs_ge1": {
+          "n": 11222,
+          "delta_MAE": 1.1676,
+          "delta_RMSE": 1.3734,
+          "dir_acc_pct": 79.46,
+          "spearman": 0.5061
+        }
+      },
+      "Neural_CosineResidual_MLP": {
+        "all_mmps": {
+          "n": 2850764,
+          "delta_MAE": 0.4986,
+          "delta_RMSE": 0.7392,
+          "dir_acc_pct": 78.77,
+          "spearman": 0.7211
+        },
+        "activity_cliffs_ge1": {
+          "n": 707846,
+          "delta_MAE": 0.9095,
+          "delta_RMSE": 1.2088,
+          "dir_acc_pct": 89.71,
+          "spearman": 0.6972
+        },
+        "stereoisomer_pairs": {
+          "n": 78890,
+          "delta_MAE": 0.4489,
+          "delta_RMSE": 0.6575,
+          "dir_acc_pct": 68.58,
+          "spearman": 0.5065
+        },
+        "stereoisomer_cliffs_ge1": {
+          "n": 11222,
+          "delta_MAE": 1.1087,
+          "delta_RMSE": 1.355,
+          "dir_acc_pct": 79.89,
+          "spearman": 0.5051
+        }
+      },
+      "Neural_PureDualLM_OOD": {
+        "all_mmps": {
+          "n": 2850764,
+          "delta_MAE": 0.5593,
+          "delta_RMSE": 0.8005,
+          "dir_acc_pct": 73.7,
+          "spearman": 0.6255
+        },
+        "activity_cliffs_ge1": {
+          "n": 707846,
+          "delta_MAE": 1.1708,
+          "delta_RMSE": 1.3952,
+          "dir_acc_pct": 84.65,
+          "spearman": 0.6355
+        },
+        "stereoisomer_pairs": {
+          "n": 78890,
+          "delta_MAE": 0.5232,
+          "delta_RMSE": 0.7348,
+          "dir_acc_pct": 47.23,
+          "spearman": -0.0408
+        },
+        "stereoisomer_cliffs_ge1": {
+          "n": 11222,
+          "delta_MAE": 1.5202,
+          "delta_RMSE": 1.6118,
+          "dir_acc_pct": 44.95,
+          "spearman": -0.0637
+        }
+      }
+    },
+    "R2_Hierarchical_OOD_Clamped": {
+      "Neural_GatedCrossModal": {
+        "all_mmps": {
+          "n": 2850764,
+          "delta_MAE": 0.6412,
+          "delta_RMSE": 0.8803,
+          "dir_acc_pct": 70.18,
+          "spearman": 0.5263
+        },
+        "activity_cliffs_ge1": {
+          "n": 707846,
+          "delta_MAE": 1.2278,
+          "delta_RMSE": 1.4514,
+          "dir_acc_pct": 81.47,
+          "spearman": 0.581
+        },
+        "stereoisomer_pairs": {
+          "n": 78890,
+          "delta_MAE": 0.5227,
+          "delta_RMSE": 0.7264,
+          "dir_acc_pct": 54.9,
+          "spearman": 0.1644
+        },
+        "stereoisomer_cliffs_ge1": {
+          "n": 11222,
+          "delta_MAE": 1.4536,
+          "delta_RMSE": 1.5562,
+          "dir_acc_pct": 59.11,
+          "spearman": 0.2613
+        }
+      },
+      "Neural_CosineResidual_MLP": {
+        "all_mmps": {
+          "n": 2850764,
+          "delta_MAE": 0.7108,
+          "delta_RMSE": 0.9767,
+          "dir_acc_pct": 67.68,
+          "spearman": 0.4471
+        },
+        "activity_cliffs_ge1": {
+          "n": 707846,
+          "delta_MAE": 1.305,
+          "delta_RMSE": 1.5308,
+          "dir_acc_pct": 77.86,
+          "spearman": 0.5248
+        },
+        "stereoisomer_pairs": {
+          "n": 78890,
+          "delta_MAE": 0.54,
+          "delta_RMSE": 0.7466,
+          "dir_acc_pct": 55.3,
+          "spearman": 0.1629
+        },
+        "stereoisomer_cliffs_ge1": {
+          "n": 11222,
+          "delta_MAE": 1.4402,
+          "delta_RMSE": 1.5568,
+          "dir_acc_pct": 58.19,
+          "spearman": 0.2402
+        }
+      },
+      "Neural_PureDualLM_OOD": {
+        "all_mmps": {
+          "n": 2850764,
+          "delta_MAE": 0.6739,
+          "delta_RMSE": 0.9288,
+          "dir_acc_pct": 66.41,
+          "spearman": 0.4223
+        },
+        "activity_cliffs_ge1": {
+          "n": 707846,
+          "delta_MAE": 1.3839,
+          "delta_RMSE": 1.5802,
+          "dir_acc_pct": 75.64,
+          "spearman": 0.4718
+        },
+        "stereoisomer_pairs": {
+          "n": 78890,
+          "delta_MAE": 0.5211,
+          "delta_RMSE": 0.7304,
+          "dir_acc_pct": 44.7,
+          "spearman": 0.0263
+        },
+        "stereoisomer_cliffs_ge1": {
+          "n": 11222,
+          "delta_MAE": 1.5143,
+          "delta_RMSE": 1.6021,
+          "dir_acc_pct": 46.73,
+          "spearman": 0.0914
+        }
+      }
+    },
+    "R3_Leave_Source_Out_Clamped": {
+      "Neural_GatedCrossModal": {
+        "all_mmps": {
+          "n": 2850764,
+          "delta_MAE": 0.7699,
+          "delta_RMSE": 1.0209,
+          "dir_acc_pct": 60.19,
+          "spearman": 0.2685
+        },
+        "activity_cliffs_ge1": {
+          "n": 707846,
+          "delta_MAE": 1.5041,
+          "delta_RMSE": 1.6873,
+          "dir_acc_pct": 68.22,
+          "spearman": 0.3437
+        },
+        "stereoisomer_pairs": {
+          "n": 78890,
+          "delta_MAE": 0.5824,
+          "delta_RMSE": 0.7895,
+          "dir_acc_pct": 50.23,
+          "spearman": 0.0238
+        },
+        "stereoisomer_cliffs_ge1": {
+          "n": 11222,
+          "delta_MAE": 1.5147,
+          "delta_RMSE": 1.6302,
+          "dir_acc_pct": 50.3,
+          "spearman": 0.0584
+        }
+      },
+      "Neural_CosineResidual_MLP": {
+        "all_mmps": {
+          "n": 2850764,
+          "delta_MAE": 0.8408,
+          "delta_RMSE": 1.106,
+          "dir_acc_pct": 60.04,
+          "spearman": 0.2532
+        },
+        "activity_cliffs_ge1": {
+          "n": 707846,
+          "delta_MAE": 1.502,
+          "delta_RMSE": 1.7148,
+          "dir_acc_pct": 67.74,
+          "spearman": 0.325
+        },
+        "stereoisomer_pairs": {
+          "n": 78890,
+          "delta_MAE": 0.5858,
+          "delta_RMSE": 0.7993,
+          "dir_acc_pct": 50.02,
+          "spearman": 0.0165
+        },
+        "stereoisomer_cliffs_ge1": {
+          "n": 11222,
+          "delta_MAE": 1.5321,
+          "delta_RMSE": 1.6498,
+          "dir_acc_pct": 48.59,
+          "spearman": 0.0082
+        }
+      },
+      "Neural_PureDualLM_OOD": {
+        "all_mmps": {
+          "n": 2850764,
+          "delta_MAE": 0.7474,
+          "delta_RMSE": 1.0058,
+          "dir_acc_pct": 61.06,
+          "spearman": 0.2965
+        },
+        "activity_cliffs_ge1": {
+          "n": 707846,
+          "delta_MAE": 1.534,
+          "delta_RMSE": 1.6986,
+          "dir_acc_pct": 69.33,
+          "spearman": 0.3703
+        },
+        "stereoisomer_pairs": {
+          "n": 78890,
+          "delta_MAE": 0.5286,
+          "delta_RMSE": 0.7388,
+          "dir_acc_pct": 43.78,
+          "spearman": -0.0029
+        },
+        "stereoisomer_cliffs_ge1": {
+          "n": 11222,
+          "delta_MAE": 1.5241,
+          "delta_RMSE": 1.6135,
+          "dir_acc_pct": 45.42,
+          "spearman": 0.0176
+        }
+      }
+    }
+  },
+  "model_param_counts": {
+    "Neural_GatedCrossModal": 960901,
+    "Neural_CosineResidual_MLP": 1133441,
+    "Neural_PureDualLM_OOD": 213057
+  },
+  "per_model_peak_vram_mb": {
+    "Neural_GatedCrossModal": 128.73,
+    "Neural_CosineResidual_MLP": 139.5,
+    "Neural_PureDualLM_OOD": 111.51
+  },
+  "weight_update_min_delta": {
+    "Neural_GatedCrossModal": 0.173003,
+    "Neural_CosineResidual_MLP": 0.172745,
+    "Neural_PureDualLM_OOD": 0.138392
+  },
+  "peak_cuda_vram_mb": 139.5,
+  "elapsed_seconds": 835.67
+}

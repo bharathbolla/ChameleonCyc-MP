@@ -1,0 +1,753 @@
+{
+  "timestamp_utc": "2026-11-26T09:24:27.953786+00:00",
+  "feature_dims": {
+    "Chiral_Morgan_FP": 2048,
+    "PhysChem_26_Desc": 26,
+    "SAE_32_Latents": 32
+  },
+  "regimes": {
+    "R1_10Fold_CV_Clamped": {
+      "metrics": {
+        "SAE32": {
+          "MAE": 0.3199,
+          "RMSE": 0.4809,
+          "MSE": 0.2312,
+          "R": 0.8247,
+          "R2": 0.6796,
+          "Spearman": 0.8438
+        },
+        "RawPCA32": {
+          "MAE": 0.3304,
+          "RMSE": 0.493,
+          "MSE": 0.2431,
+          "R": 0.8147,
+          "R2": 0.6632,
+          "Spearman": 0.8331
+        },
+        "RandProj32": {
+          "MAE": 0.3322,
+          "RMSE": 0.4975,
+          "MSE": 0.2475,
+          "R": 0.8112,
+          "R2": 0.6571,
+          "Spearman": 0.8317
+        }
+      },
+      "sae32": {
+        "group_mean_abs_shap_sum": {
+          "Chiral_Morgan_FP": 1.2716,
+          "PhysChem_26_Desc": 0.5574,
+          "SAE_32_Latents": 0.1123,
+          "total": 1.9413
+        },
+        "group_shap_share_pct": {
+          "Chiral_Morgan_FP": 65.5,
+          "PhysChem_26_Desc": 28.71,
+          "SAE_32_Latents": 5.79
+        },
+        "per_feature_mean_abs_shap": {
+          "Chiral_Morgan_FP_avg": 0.000621,
+          "PhysChem_26_Desc_avg": 0.02144,
+          "SAE_32_Latents_avg": 0.00351
+        },
+        "top12_individual_features": [
+          {
+            "feature_idx": 2054,
+            "group": "PhysChem_26_Desc",
+            "display_name": "MolLogP",
+            "mean_abs_shap": 0.12886,
+            "share_of_total_pct": 6.64
+          },
+          {
+            "feature_idx": 2072,
+            "group": "PhysChem_26_Desc",
+            "display_name": "N_methyl_amide_ratio",
+            "mean_abs_shap": 0.11046,
+            "share_of_total_pct": 5.69
+          },
+          {
+            "feature_idx": 2070,
+            "group": "PhysChem_26_Desc",
+            "display_name": "N_Me_count",
+            "mean_abs_shap": 0.04302,
+            "share_of_total_pct": 2.22
+          },
+          {
+            "feature_idx": 956,
+            "group": "Chiral_Morgan_FP",
+            "display_name": "MorganBit #956",
+            "mean_abs_shap": 0.03886,
+            "share_of_total_pct": 2.0
+          },
+          {
+            "feature_idx": 2053,
+            "group": "PhysChem_26_Desc",
+            "display_name": "TPSA_div_LabuteASA",
+            "mean_abs_shap": 0.03667,
+            "share_of_total_pct": 1.89
+          },
+          {
+            "feature_idx": 231,
+            "group": "Chiral_Morgan_FP",
+            "display_name": "MorganBit #231",
+            "mean_abs_shap": 0.02788,
+            "share_of_total_pct": 1.44
+          },
+          {
+            "feature_idx": 2056,
+            "group": "PhysChem_26_Desc",
+            "display_name": "RotBonds",
+            "mean_abs_shap": 0.02281,
+            "share_of_total_pct": 1.17
+          },
+          {
+            "feature_idx": 431,
+            "group": "Chiral_Morgan_FP",
+            "display_name": "MorganBit #431",
+            "mean_abs_shap": 0.02247,
+            "share_of_total_pct": 1.16
+          },
+          {
+            "feature_idx": 2052,
+            "group": "PhysChem_26_Desc",
+            "display_name": "TPSA",
+            "mean_abs_shap": 0.02244,
+            "share_of_total_pct": 1.16
+          },
+          {
+            "feature_idx": 2060,
+            "group": "PhysChem_26_Desc",
+            "display_name": "NumAliphaticRings",
+            "mean_abs_shap": 0.02085,
+            "share_of_total_pct": 1.07
+          },
+          {
+            "feature_idx": 136,
+            "group": "Chiral_Morgan_FP",
+            "display_name": "MorganBit #136",
+            "mean_abs_shap": 0.0187,
+            "share_of_total_pct": 0.96
+          },
+          {
+            "feature_idx": 2069,
+            "group": "PhysChem_26_Desc",
+            "display_name": "HallKierAlpha",
+            "mean_abs_shap": 0.01779,
+            "share_of_total_pct": 0.92
+          }
+        ],
+        "top8_sae_latents": [
+          {
+            "sae_rank_slot": 6,
+            "global_rank_out_of_1082": 32,
+            "modal_concept_across_folds": "N_Me_count",
+            "mean_abs_shap": 0.00824
+          },
+          {
+            "sae_rank_slot": 13,
+            "global_rank_out_of_1082": 47,
+            "modal_concept_across_folds": "N_Me_count",
+            "mean_abs_shap": 0.00665
+          },
+          {
+            "sae_rank_slot": 4,
+            "global_rank_out_of_1082": 50,
+            "modal_concept_across_folds": "MaxRingSize",
+            "mean_abs_shap": 0.00657
+          },
+          {
+            "sae_rank_slot": 7,
+            "global_rank_out_of_1082": 59,
+            "modal_concept_across_folds": "N_Me_count",
+            "mean_abs_shap": 0.00582
+          },
+          {
+            "sae_rank_slot": 15,
+            "global_rank_out_of_1082": 63,
+            "modal_concept_across_folds": "N_methyl_amide_ratio",
+            "mean_abs_shap": 0.00537
+          },
+          {
+            "sae_rank_slot": 11,
+            "global_rank_out_of_1082": 72,
+            "modal_concept_across_folds": "N_Me_count",
+            "mean_abs_shap": 0.00495
+          },
+          {
+            "sae_rank_slot": 2,
+            "global_rank_out_of_1082": 79,
+            "modal_concept_across_folds": "N_Me_count",
+            "mean_abs_shap": 0.00441
+          },
+          {
+            "sae_rank_slot": 22,
+            "global_rank_out_of_1082": 82,
+            "modal_concept_across_folds": "TPSA_div_LabuteASA",
+            "mean_abs_shap": 0.00428
+          }
+        ],
+        "sae_concept_family_shap": {
+          "N-Methylation\n(Backbone Shielding)": {
+            "mean_abs_shap_sum": 0.0424
+          },
+          "Macrocycle Ring Size\n& Flexibility": {
+            "mean_abs_shap_sum": 0.0359
+          },
+          "Lipophilicity & Polar\nSurface Area (LogP/TPSA)": {
+            "mean_abs_shap_sum": 0.0178
+          },
+          "Electronic / Topological\nComplexity (HallKier/Bertz)": {
+            "mean_abs_shap_sum": 0.01221
+          },
+          "Unshielded Amide NH\n& H-Bond Donors": {
+            "mean_abs_shap_sum": 0.00373
+          },
+          "Molecular Size\n(MW / Surface Area)": {
+            "mean_abs_shap_sum": 0.00028
+          }
+        },
+        "error_attribution_vs_e2": {
+          "pct_molecules_improved_over_e2": 49.6,
+          "hard_errors_ge_0.5_count": 1273,
+          "hard_errors_e2_MAE": 0.9012,
+          "hard_errors_sae32_MAE": 0.8867,
+          "hard_errors_delta_MAE": -0.0145,
+          "pearson_r_summed_sae_shap_vs_e2_residual": -0.0171
+        }
+      },
+      "raw_pca32_control": {
+        "group_mean_abs_shap_sum": {
+          "Chiral_Morgan_FP": 0.9935,
+          "PhysChem_26_Desc": 0.4731,
+          "RawPCA_32": 0.3467,
+          "total": 1.8133
+        },
+        "group_shap_share_pct": {
+          "Chiral_Morgan_FP": 54.79,
+          "PhysChem_26_Desc": 26.09,
+          "RawPCA_32": 19.12
+        },
+        "per_feature_mean_abs_shap": {
+          "Chiral_Morgan_FP_avg": 0.000485,
+          "PhysChem_26_Desc_avg": 0.0182,
+          "RawPCA_32_avg": 0.01083
+        }
+      },
+      "rand_proj32_control": {
+        "group_mean_abs_shap_sum": {
+          "Chiral_Morgan_FP": 1.0038,
+          "PhysChem_26_Desc": 0.463,
+          "RandProj_32": 0.3551,
+          "total": 1.8219
+        },
+        "group_shap_share_pct": {
+          "Chiral_Morgan_FP": 55.1,
+          "PhysChem_26_Desc": 25.41,
+          "RandProj_32": 19.49
+        },
+        "per_feature_mean_abs_shap": {
+          "Chiral_Morgan_FP_avg": 0.00049,
+          "PhysChem_26_Desc_avg": 0.01781,
+          "RandProj_32_avg": 0.0111
+        }
+      }
+    },
+    "R2_Hierarchical_OOD_Clamped": {
+      "metrics": {
+        "SAE32": {
+          "MAE": 0.4831,
+          "RMSE": 0.6659,
+          "MSE": 0.4434,
+          "R": 0.6249,
+          "R2": 0.3857,
+          "Spearman": 0.6449
+        },
+        "RawPCA32": {
+          "MAE": 0.4938,
+          "RMSE": 0.6744,
+          "MSE": 0.4547,
+          "R": 0.6093,
+          "R2": 0.37,
+          "Spearman": 0.6224
+        },
+        "RandProj32": {
+          "MAE": 0.4928,
+          "RMSE": 0.6751,
+          "MSE": 0.4558,
+          "R": 0.6086,
+          "R2": 0.3686,
+          "Spearman": 0.6185
+        }
+      },
+      "sae32": {
+        "group_mean_abs_shap_sum": {
+          "Chiral_Morgan_FP": 1.2724,
+          "PhysChem_26_Desc": 0.5769,
+          "SAE_32_Latents": 0.1206,
+          "total": 1.9698
+        },
+        "group_shap_share_pct": {
+          "Chiral_Morgan_FP": 64.59,
+          "PhysChem_26_Desc": 29.28,
+          "SAE_32_Latents": 6.12
+        },
+        "per_feature_mean_abs_shap": {
+          "Chiral_Morgan_FP_avg": 0.000621,
+          "PhysChem_26_Desc_avg": 0.02219,
+          "SAE_32_Latents_avg": 0.00377
+        },
+        "top12_individual_features": [
+          {
+            "feature_idx": 2054,
+            "group": "PhysChem_26_Desc",
+            "display_name": "MolLogP",
+            "mean_abs_shap": 0.12996,
+            "share_of_total_pct": 6.6
+          },
+          {
+            "feature_idx": 2072,
+            "group": "PhysChem_26_Desc",
+            "display_name": "N_methyl_amide_ratio",
+            "mean_abs_shap": 0.07876,
+            "share_of_total_pct": 4.0
+          },
+          {
+            "feature_idx": 2070,
+            "group": "PhysChem_26_Desc",
+            "display_name": "N_Me_count",
+            "mean_abs_shap": 0.05256,
+            "share_of_total_pct": 2.67
+          },
+          {
+            "feature_idx": 2053,
+            "group": "PhysChem_26_Desc",
+            "display_name": "TPSA_div_LabuteASA",
+            "mean_abs_shap": 0.03464,
+            "share_of_total_pct": 1.76
+          },
+          {
+            "feature_idx": 2056,
+            "group": "PhysChem_26_Desc",
+            "display_name": "RotBonds",
+            "mean_abs_shap": 0.02689,
+            "share_of_total_pct": 1.36
+          },
+          {
+            "feature_idx": 231,
+            "group": "Chiral_Morgan_FP",
+            "display_name": "MorganBit #231",
+            "mean_abs_shap": 0.02562,
+            "share_of_total_pct": 1.3
+          },
+          {
+            "feature_idx": 2069,
+            "group": "PhysChem_26_Desc",
+            "display_name": "HallKierAlpha",
+            "mean_abs_shap": 0.02489,
+            "share_of_total_pct": 1.26
+          },
+          {
+            "feature_idx": 2052,
+            "group": "PhysChem_26_Desc",
+            "display_name": "TPSA",
+            "mean_abs_shap": 0.02158,
+            "share_of_total_pct": 1.1
+          },
+          {
+            "feature_idx": 1093,
+            "group": "Chiral_Morgan_FP",
+            "display_name": "MorganBit #1093",
+            "mean_abs_shap": 0.021,
+            "share_of_total_pct": 1.07
+          },
+          {
+            "feature_idx": 431,
+            "group": "Chiral_Morgan_FP",
+            "display_name": "MorganBit #431",
+            "mean_abs_shap": 0.02091,
+            "share_of_total_pct": 1.06
+          },
+          {
+            "feature_idx": 2060,
+            "group": "PhysChem_26_Desc",
+            "display_name": "NumAliphaticRings",
+            "mean_abs_shap": 0.02083,
+            "share_of_total_pct": 1.06
+          },
+          {
+            "feature_idx": 2073,
+            "group": "PhysChem_26_Desc",
+            "display_name": "D/L_stereochemical_balance",
+            "mean_abs_shap": 0.01973,
+            "share_of_total_pct": 1.0
+          }
+        ],
+        "top8_sae_latents": [
+          {
+            "sae_rank_slot": 17,
+            "global_rank_out_of_1082": 29,
+            "modal_concept_across_folds": "N_Me_count",
+            "mean_abs_shap": 0.01032
+          },
+          {
+            "sae_rank_slot": 3,
+            "global_rank_out_of_1082": 32,
+            "modal_concept_across_folds": "N_Me_count",
+            "mean_abs_shap": 0.00862
+          },
+          {
+            "sae_rank_slot": 2,
+            "global_rank_out_of_1082": 38,
+            "modal_concept_across_folds": "N_Me_count",
+            "mean_abs_shap": 0.00748
+          },
+          {
+            "sae_rank_slot": 28,
+            "global_rank_out_of_1082": 43,
+            "modal_concept_across_folds": "Amide_NH_count",
+            "mean_abs_shap": 0.00698
+          },
+          {
+            "sae_rank_slot": 22,
+            "global_rank_out_of_1082": 44,
+            "modal_concept_across_folds": "Amide_NH_count",
+            "mean_abs_shap": 0.00696
+          },
+          {
+            "sae_rank_slot": 1,
+            "global_rank_out_of_1082": 46,
+            "modal_concept_across_folds": "HallKierAlpha",
+            "mean_abs_shap": 0.00692
+          },
+          {
+            "sae_rank_slot": 32,
+            "global_rank_out_of_1082": 63,
+            "modal_concept_across_folds": "N_methyl_amide_ratio",
+            "mean_abs_shap": 0.00521
+          },
+          {
+            "sae_rank_slot": 14,
+            "global_rank_out_of_1082": 66,
+            "modal_concept_across_folds": "MW_div_LabuteASA",
+            "mean_abs_shap": 0.00519
+          }
+        ],
+        "sae_concept_family_shap": {
+          "N-Methylation\n(Backbone Shielding)": {
+            "mean_abs_shap_sum": 0.0414
+          },
+          "Macrocycle Ring Size\n& Flexibility": {
+            "mean_abs_shap_sum": 0.03869
+          },
+          "Electronic / Topological\nComplexity (HallKier/Bertz)": {
+            "mean_abs_shap_sum": 0.02133
+          },
+          "Lipophilicity & Polar\nSurface Area (LogP/TPSA)": {
+            "mean_abs_shap_sum": 0.01287
+          },
+          "Unshielded Amide NH\n& H-Bond Donors": {
+            "mean_abs_shap_sum": 0.00538
+          },
+          "Molecular Size\n(MW / Surface Area)": {
+            "mean_abs_shap_sum": 0.00094
+          }
+        },
+        "error_attribution_vs_e2": {
+          "pct_molecules_improved_over_e2": 49.73,
+          "hard_errors_ge_0.5_count": 2448,
+          "hard_errors_e2_MAE": 0.9566,
+          "hard_errors_sae32_MAE": 0.9377,
+          "hard_errors_delta_MAE": -0.0189,
+          "pearson_r_summed_sae_shap_vs_e2_residual": 0.0832
+        }
+      },
+      "raw_pca32_control": {
+        "group_mean_abs_shap_sum": {
+          "Chiral_Morgan_FP": 0.9511,
+          "PhysChem_26_Desc": 0.4687,
+          "RawPCA_32": 0.3928,
+          "total": 1.8126
+        },
+        "group_shap_share_pct": {
+          "Chiral_Morgan_FP": 52.47,
+          "PhysChem_26_Desc": 25.86,
+          "RawPCA_32": 21.67
+        },
+        "per_feature_mean_abs_shap": {
+          "Chiral_Morgan_FP_avg": 0.000464,
+          "PhysChem_26_Desc_avg": 0.01803,
+          "RawPCA_32_avg": 0.01228
+        }
+      },
+      "rand_proj32_control": {
+        "group_mean_abs_shap_sum": {
+          "Chiral_Morgan_FP": 0.9466,
+          "PhysChem_26_Desc": 0.4573,
+          "RandProj_32": 0.3927,
+          "total": 1.7966
+        },
+        "group_shap_share_pct": {
+          "Chiral_Morgan_FP": 52.69,
+          "PhysChem_26_Desc": 25.45,
+          "RandProj_32": 21.86
+        },
+        "per_feature_mean_abs_shap": {
+          "Chiral_Morgan_FP_avg": 0.000462,
+          "PhysChem_26_Desc_avg": 0.01759,
+          "RandProj_32_avg": 0.01227
+        }
+      }
+    },
+    "R3_Leave_Source_Out_Clamped": {
+      "metrics": {
+        "SAE32": {
+          "MAE": 0.6603,
+          "RMSE": 0.8983,
+          "MSE": 0.8069,
+          "R": 0.1627,
+          "R2": -0.1179,
+          "Spearman": 0.1729
+        },
+        "RawPCA32": {
+          "MAE": 0.6753,
+          "RMSE": 0.9167,
+          "MSE": 0.8403,
+          "R": 0.0989,
+          "R2": -0.1642,
+          "Spearman": 0.1094
+        },
+        "RandProj32": {
+          "MAE": 0.6832,
+          "RMSE": 0.9283,
+          "MSE": 0.8618,
+          "R": 0.0886,
+          "R2": -0.194,
+          "Spearman": 0.1062
+        }
+      },
+      "sae32": {
+        "group_mean_abs_shap_sum": {
+          "Chiral_Morgan_FP": 1.3409,
+          "PhysChem_26_Desc": 0.6465,
+          "SAE_32_Latents": 0.1092,
+          "total": 2.0966
+        },
+        "group_shap_share_pct": {
+          "Chiral_Morgan_FP": 63.96,
+          "PhysChem_26_Desc": 30.84,
+          "SAE_32_Latents": 5.21
+        },
+        "per_feature_mean_abs_shap": {
+          "Chiral_Morgan_FP_avg": 0.000655,
+          "PhysChem_26_Desc_avg": 0.02487,
+          "SAE_32_Latents_avg": 0.00341
+        },
+        "top12_individual_features": [
+          {
+            "feature_idx": 2054,
+            "group": "PhysChem_26_Desc",
+            "display_name": "MolLogP",
+            "mean_abs_shap": 0.14411,
+            "share_of_total_pct": 6.87
+          },
+          {
+            "feature_idx": 2053,
+            "group": "PhysChem_26_Desc",
+            "display_name": "TPSA_div_LabuteASA",
+            "mean_abs_shap": 0.06717,
+            "share_of_total_pct": 3.2
+          },
+          {
+            "feature_idx": 231,
+            "group": "Chiral_Morgan_FP",
+            "display_name": "MorganBit #231",
+            "mean_abs_shap": 0.06401,
+            "share_of_total_pct": 3.05
+          },
+          {
+            "feature_idx": 2072,
+            "group": "PhysChem_26_Desc",
+            "display_name": "N_methyl_amide_ratio",
+            "mean_abs_shap": 0.05382,
+            "share_of_total_pct": 2.57
+          },
+          {
+            "feature_idx": 2070,
+            "group": "PhysChem_26_Desc",
+            "display_name": "N_Me_count",
+            "mean_abs_shap": 0.05111,
+            "share_of_total_pct": 2.44
+          },
+          {
+            "feature_idx": 2064,
+            "group": "PhysChem_26_Desc",
+            "display_name": "BertzCT",
+            "mean_abs_shap": 0.02604,
+            "share_of_total_pct": 1.24
+          },
+          {
+            "feature_idx": 2056,
+            "group": "PhysChem_26_Desc",
+            "display_name": "RotBonds",
+            "mean_abs_shap": 0.02516,
+            "share_of_total_pct": 1.2
+          },
+          {
+            "feature_idx": 1193,
+            "group": "Chiral_Morgan_FP",
+            "display_name": "MorganBit #1193",
+            "mean_abs_shap": 0.02452,
+            "share_of_total_pct": 1.17
+          },
+          {
+            "feature_idx": 2052,
+            "group": "PhysChem_26_Desc",
+            "display_name": "TPSA",
+            "mean_abs_shap": 0.02403,
+            "share_of_total_pct": 1.15
+          },
+          {
+            "feature_idx": 2073,
+            "group": "PhysChem_26_Desc",
+            "display_name": "D/L_stereochemical_balance",
+            "mean_abs_shap": 0.02317,
+            "share_of_total_pct": 1.1
+          },
+          {
+            "feature_idx": 2057,
+            "group": "PhysChem_26_Desc",
+            "display_name": "FractionCSP3",
+            "mean_abs_shap": 0.02149,
+            "share_of_total_pct": 1.02
+          },
+          {
+            "feature_idx": 1980,
+            "group": "Chiral_Morgan_FP",
+            "display_name": "MorganBit #1980",
+            "mean_abs_shap": 0.02007,
+            "share_of_total_pct": 0.96
+          }
+        ],
+        "top8_sae_latents": [
+          {
+            "sae_rank_slot": 14,
+            "global_rank_out_of_1082": 27,
+            "modal_concept_across_folds": "MaxRingSize",
+            "mean_abs_shap": 0.01124
+          },
+          {
+            "sae_rank_slot": 23,
+            "global_rank_out_of_1082": 35,
+            "modal_concept_across_folds": "FractionCSP3",
+            "mean_abs_shap": 0.00934
+          },
+          {
+            "sae_rank_slot": 2,
+            "global_rank_out_of_1082": 37,
+            "modal_concept_across_folds": "N_methyl_amide_ratio",
+            "mean_abs_shap": 0.00904
+          },
+          {
+            "sae_rank_slot": 11,
+            "global_rank_out_of_1082": 47,
+            "modal_concept_across_folds": "HallKierAlpha",
+            "mean_abs_shap": 0.00678
+          },
+          {
+            "sae_rank_slot": 3,
+            "global_rank_out_of_1082": 51,
+            "modal_concept_across_folds": "N_Me_count",
+            "mean_abs_shap": 0.00641
+          },
+          {
+            "sae_rank_slot": 28,
+            "global_rank_out_of_1082": 58,
+            "modal_concept_across_folds": "N_Me_count",
+            "mean_abs_shap": 0.00586
+          },
+          {
+            "sae_rank_slot": 26,
+            "global_rank_out_of_1082": 62,
+            "modal_concept_across_folds": "MaxRingSize",
+            "mean_abs_shap": 0.00563
+          },
+          {
+            "sae_rank_slot": 1,
+            "global_rank_out_of_1082": 69,
+            "modal_concept_across_folds": "Amide_NH_count",
+            "mean_abs_shap": 0.0051
+          }
+        ],
+        "sae_concept_family_shap": {
+          "Macrocycle Ring Size\n& Flexibility": {
+            "mean_abs_shap_sum": 0.04877
+          },
+          "N-Methylation\n(Backbone Shielding)": {
+            "mean_abs_shap_sum": 0.03754
+          },
+          "Lipophilicity & Polar\nSurface Area (LogP/TPSA)": {
+            "mean_abs_shap_sum": 0.01142
+          },
+          "Electronic / Topological\nComplexity (HallKier/Bertz)": {
+            "mean_abs_shap_sum": 0.00734
+          },
+          "Unshielded Amide NH\n& H-Bond Donors": {
+            "mean_abs_shap_sum": 0.00403
+          },
+          "D/L Stereochemical\nBalance": {
+            "mean_abs_shap_sum": 0.00012
+          }
+        },
+        "error_attribution_vs_e2": {
+          "pct_molecules_improved_over_e2": 52.63,
+          "hard_errors_ge_0.5_count": 3253,
+          "hard_errors_e2_MAE": 1.1696,
+          "hard_errors_sae32_MAE": 1.1368,
+          "hard_errors_delta_MAE": -0.0329,
+          "pearson_r_summed_sae_shap_vs_e2_residual": -0.2602
+        }
+      },
+      "raw_pca32_control": {
+        "group_mean_abs_shap_sum": {
+          "Chiral_Morgan_FP": 0.933,
+          "PhysChem_26_Desc": 0.5357,
+          "RawPCA_32": 0.4335,
+          "total": 1.9022
+        },
+        "group_shap_share_pct": {
+          "Chiral_Morgan_FP": 49.05,
+          "PhysChem_26_Desc": 28.16,
+          "RawPCA_32": 22.79
+        },
+        "per_feature_mean_abs_shap": {
+          "Chiral_Morgan_FP_avg": 0.000456,
+          "PhysChem_26_Desc_avg": 0.0206,
+          "RawPCA_32_avg": 0.01355
+        }
+      },
+      "rand_proj32_control": {
+        "group_mean_abs_shap_sum": {
+          "Chiral_Morgan_FP": 0.9742,
+          "PhysChem_26_Desc": 0.537,
+          "RandProj_32": 0.4215,
+          "total": 1.9326
+        },
+        "group_shap_share_pct": {
+          "Chiral_Morgan_FP": 50.41,
+          "PhysChem_26_Desc": 27.79,
+          "RandProj_32": 21.81
+        },
+        "per_feature_mean_abs_shap": {
+          "Chiral_Morgan_FP_avg": 0.000476,
+          "PhysChem_26_Desc_avg": 0.02065,
+          "RandProj_32_avg": 0.01317
+        }
+      }
+    }
+  },
+  "hardware": {
+    "device": "NVIDIA GeForce GTX 1080",
+    "peak_vram_mb": 445.25,
+    "elapsed_seconds": 793.76
+  }
+}

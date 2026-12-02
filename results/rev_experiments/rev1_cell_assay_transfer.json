@@ -1,0 +1,1513 @@
+{
+  "metadata": {
+    "script": "src/run_rev1_cell_assay_transfer.py",
+    "timestamp_utc": "2026-11-28T09:47:03.490309+00:00",
+    "seed": 42,
+    "n_bootstrap": 2000,
+    "n_folds": 5,
+    "device": "cuda:0",
+    "gpu_name": "NVIDIA GeForce GTX 1080",
+    "embedding_extraction_peak_vram_mb": 208.21,
+    "zero_leakage_protocol": "PAMPA-Transfer LightGBM trained strictly on PAMPA peptides with ZERO canonical_smiles and ZERO connectivity_smiles overlap with the target cell assay (verified by runtime assert). StandardScaler, PCA, Top-K SAE, and Top-32 latent ranking fitted strictly inside each fold.",
+    "sae_training_peak_vram_mb": 62.87,
+    "elapsed_seconds": 286.23
+  },
+  "dataset_audit": {
+    "Caco-2": {
+      "assay": "Caco-2",
+      "column": "logp_caco2",
+      "n_raw_rows": 649,
+      "n_unique_canonical": 630,
+      "n_unique_connectivity": 549,
+      "n_duplicate_rows": 36,
+      "n_conflict_canonical_any": 2,
+      "n_conflict_canonical_gt05": 1,
+      "stereoisomer_peptides_n": 129,
+      "stereoisomer_families_n": 48,
+      "stereoisomer_density_pct": 20.48,
+      "pampa_overlap_canonical_n": 252,
+      "pampa_overlap_canonical_pct": 40.0,
+      "pampa_overlap_connectivity_n": 258,
+      "pampa_overlap_connectivity_pct": 40.95,
+      "target_stats": {
+        "min": -10.0,
+        "max": -3.46,
+        "mean": -5.8848,
+        "median": -5.77,
+        "std": 0.9562,
+        "n_le_neg8": 18,
+        "n_eq_neg10": 15
+      },
+      "pampa_vs_cell_overlap": {
+        "clamped_neg8_neg4": {
+          "n": 252,
+          "pearson_r": 0.5993,
+          "pearson_p": 5.782e-26,
+          "spearman_rho": 0.5427,
+          "spearman_p": 1.056e-20,
+          "direct_MAE": 0.805,
+          "direct_RMSE": 1.0515
+        },
+        "raw_unclamped": {
+          "n": 252,
+          "pearson_r": 0.6801,
+          "pearson_p": 1.434e-35,
+          "spearman_rho": 0.5436,
+          "spearman_p": 8.861e-21,
+          "direct_MAE": 0.8854,
+          "direct_RMSE": 1.2227
+        },
+        "excluding_neg10_sentinel": {
+          "n": 232,
+          "pearson_r": 0.5048,
+          "pearson_p": 2.106e-16,
+          "spearman_rho": 0.4588,
+          "spearman_p": 1.758e-13,
+          "direct_MAE": 0.8334,
+          "direct_RMSE": 1.0645
+        }
+      }
+    },
+    "RRCK": {
+      "assay": "RRCK",
+      "column": "logp_rrck",
+      "n_raw_rows": 186,
+      "n_unique_canonical": 176,
+      "n_unique_connectivity": 158,
+      "n_duplicate_rows": 16,
+      "n_conflict_canonical_any": 6,
+      "n_conflict_canonical_gt05": 2,
+      "stereoisomer_peptides_n": 25,
+      "stereoisomer_families_n": 7,
+      "stereoisomer_density_pct": 14.2,
+      "pampa_overlap_canonical_n": 123,
+      "pampa_overlap_canonical_pct": 69.89,
+      "pampa_overlap_connectivity_n": 124,
+      "pampa_overlap_connectivity_pct": 70.45,
+      "target_stats": {
+        "min": -10.0,
+        "max": -4.49,
+        "mean": -5.689,
+        "median": -5.59,
+        "std": 0.717,
+        "n_le_neg8": 1,
+        "n_eq_neg10": 1
+      },
+      "pampa_vs_cell_overlap": {
+        "clamped_neg8_neg4": {
+          "n": 123,
+          "pearson_r": 0.6211,
+          "pearson_p": 1.79e-14,
+          "spearman_rho": 0.6664,
+          "spearman_p": 4.043e-17,
+          "direct_MAE": 0.5396,
+          "direct_RMSE": 0.6855
+        },
+        "raw_unclamped": {
+          "n": 123,
+          "pearson_r": 0.5741,
+          "pearson_p": 3.872e-12,
+          "spearman_rho": 0.6664,
+          "spearman_p": 4.043e-17,
+          "direct_MAE": 0.5559,
+          "direct_RMSE": 0.7512
+        },
+        "excluding_neg10_sentinel": {
+          "n": 122,
+          "pearson_r": 0.6377,
+          "pearson_p": 2.826e-15,
+          "spearman_rho": 0.6654,
+          "spearman_p": 6.283e-17,
+          "direct_MAE": 0.5284,
+          "direct_RMSE": 0.6665
+        }
+      }
+    },
+    "MDCK": {
+      "assay": "MDCK",
+      "column": "logp_mdck",
+      "n_raw_rows": 40,
+      "n_unique_canonical": 40,
+      "n_unique_connectivity": 35,
+      "n_duplicate_rows": 0,
+      "n_conflict_canonical_any": 0,
+      "n_conflict_canonical_gt05": 0,
+      "stereoisomer_peptides_n": 10,
+      "stereoisomer_families_n": 5,
+      "stereoisomer_density_pct": 25.0,
+      "pampa_overlap_canonical_n": 23,
+      "pampa_overlap_canonical_pct": 57.5,
+      "pampa_overlap_connectivity_n": 23,
+      "pampa_overlap_connectivity_pct": 57.5,
+      "target_stats": {
+        "min": -6.52,
+        "max": -4.4,
+        "mean": -5.402,
+        "median": -5.205,
+        "std": 0.6942,
+        "n_le_neg8": 0,
+        "n_eq_neg10": 0
+      },
+      "pampa_vs_cell_overlap": {
+        "clamped_neg8_neg4": {
+          "n": 23,
+          "pearson_r": 0.7154,
+          "pearson_p": 0.0001244,
+          "spearman_rho": 0.6851,
+          "spearman_p": 0.0003094,
+          "direct_MAE": 0.6213,
+          "direct_RMSE": 0.7585
+        },
+        "raw_unclamped": {
+          "n": 23,
+          "pearson_r": 0.7154,
+          "pearson_p": 0.0001244,
+          "spearman_rho": 0.6851,
+          "spearman_p": 0.0003094,
+          "direct_MAE": 0.6213,
+          "direct_RMSE": 0.7585
+        },
+        "excluding_neg10_sentinel": {
+          "n": 23,
+          "pearson_r": 0.7154,
+          "pearson_p": 0.0001244,
+          "spearman_rho": 0.6851,
+          "spearman_p": 0.0003094,
+          "direct_MAE": 0.6213,
+          "direct_RMSE": 0.7585
+        }
+      }
+    }
+  },
+  "benchmarks": {
+    "Caco-2": {
+      "evaluated_5fold_cv_ood": true,
+      "pampa_transfer_train_info": {
+        "n_pampa_total": 6889,
+        "n_pampa_excluded_overlap": 280,
+        "n_pampa_train_strict_nonoverlap": 6609,
+        "canonical_overlap_asserted_zero": true,
+        "connectivity_overlap_asserted_zero": true
+      },
+      "scaffold_ood_split_stats": {
+        "method": "hierarchical_average_linkage_chiral_morgan2",
+        "distance_threshold": 0.35,
+        "n_clusters": 104,
+        "largest_cluster_size": 70,
+        "fold_sizes": [
+          126,
+          126,
+          126,
+          126,
+          126
+        ],
+        "nn_tanimoto_mean": 0.7234,
+        "nn_tanimoto_median": 0.7384,
+        "nn_tanimoto_p90": 0.8208,
+        "nn_tanimoto_max": 0.9009,
+        "frac_test_le_050": 0.0238,
+        "frac_test_le_060": 0.0889
+      },
+      "5fold_Stratified_CV": {
+        "n_total": 630,
+        "n_conflict_excluded": 628,
+        "sae_mean_train_recon_r2": 0.9625,
+        "metrics_clamped_neg8_neg4": {
+          "NonChiral_2D_RF": {
+            "MAE": 0.3226,
+            "RMSE": 0.4637,
+            "MSE": 0.215,
+            "R": 0.8014,
+            "R2": 0.6407,
+            "Spearman": 0.7552
+          },
+          "Chiral_2D_LGBM": {
+            "MAE": 0.2983,
+            "RMSE": 0.4229,
+            "MSE": 0.1788,
+            "R": 0.8375,
+            "R2": 0.7011,
+            "Spearman": 0.7849
+          },
+          "Chiral_2D_LGBM_plus_PAMPA_Transfer": {
+            "MAE": 0.2976,
+            "RMSE": 0.4203,
+            "MSE": 0.1767,
+            "R": 0.8396,
+            "R2": 0.7047,
+            "Spearman": 0.7811
+          },
+          "Chiral_2D_LGBM_plus_TopK_SAE": {
+            "MAE": 0.2945,
+            "RMSE": 0.42,
+            "MSE": 0.1764,
+            "R": 0.8399,
+            "R2": 0.7052,
+            "Spearman": 0.7875
+          },
+          "Chiral_2D_LGBM_plus_ESM2_PCA16": {
+            "MAE": 0.3144,
+            "RMSE": 0.4413,
+            "MSE": 0.1948,
+            "R": 0.8216,
+            "R2": 0.6745,
+            "Spearman": 0.7606
+          },
+          "Chiral_2D_LGBM_plus_PAMPA_and_SAE": {
+            "MAE": 0.2985,
+            "RMSE": 0.4228,
+            "MSE": 0.1787,
+            "R": 0.8376,
+            "R2": 0.7013,
+            "Spearman": 0.7791
+          },
+          "ZeroShot_PAMPA_LGBM": {
+            "MAE": 0.9566,
+            "RMSE": 1.1029,
+            "MSE": 1.2163,
+            "R": 0.0428,
+            "R2": -1.0326,
+            "Spearman": -0.0367
+          }
+        },
+        "metrics_raw_unclamped": {
+          "NonChiral_2D_RF": {
+            "MAE": 0.3744,
+            "RMSE": 0.6377,
+            "MSE": 0.4067,
+            "R": 0.7607,
+            "R2": 0.5552,
+            "Spearman": 0.7552
+          },
+          "Chiral_2D_LGBM": {
+            "MAE": 0.3492,
+            "RMSE": 0.5789,
+            "MSE": 0.3351,
+            "R": 0.8051,
+            "R2": 0.6335,
+            "Spearman": 0.7849
+          },
+          "Chiral_2D_LGBM_plus_PAMPA_Transfer": {
+            "MAE": 0.3483,
+            "RMSE": 0.5773,
+            "MSE": 0.3333,
+            "R": 0.8071,
+            "R2": 0.6354,
+            "Spearman": 0.7811
+          },
+          "Chiral_2D_LGBM_plus_TopK_SAE": {
+            "MAE": 0.3457,
+            "RMSE": 0.5788,
+            "MSE": 0.335,
+            "R": 0.8058,
+            "R2": 0.6336,
+            "Spearman": 0.7875
+          },
+          "Chiral_2D_LGBM_plus_ESM2_PCA16": {
+            "MAE": 0.3654,
+            "RMSE": 0.5893,
+            "MSE": 0.3472,
+            "R": 0.7972,
+            "R2": 0.6202,
+            "Spearman": 0.7606
+          },
+          "Chiral_2D_LGBM_plus_PAMPA_and_SAE": {
+            "MAE": 0.3497,
+            "RMSE": 0.5797,
+            "MSE": 0.336,
+            "R": 0.8051,
+            "R2": 0.6325,
+            "Spearman": 0.779
+          },
+          "ZeroShot_PAMPA_LGBM": {
+            "MAE": 1.0084,
+            "RMSE": 1.2219,
+            "MSE": 1.4929,
+            "R": 0.0865,
+            "R2": -0.6329,
+            "Spearman": -0.0366
+          }
+        },
+        "metrics_conflict_excluded_clamped": {
+          "NonChiral_2D_RF": {
+            "MAE": 0.3231,
+            "RMSE": 0.4643,
+            "MSE": 0.2156,
+            "R": 0.8013,
+            "R2": 0.6405,
+            "Spearman": 0.7551
+          },
+          "Chiral_2D_LGBM": {
+            "MAE": 0.2984,
+            "RMSE": 0.4233,
+            "MSE": 0.1792,
+            "R": 0.8376,
+            "R2": 0.7013,
+            "Spearman": 0.7849
+          },
+          "Chiral_2D_LGBM_plus_PAMPA_Transfer": {
+            "MAE": 0.2976,
+            "RMSE": 0.4207,
+            "MSE": 0.177,
+            "R": 0.8397,
+            "R2": 0.705,
+            "Spearman": 0.7811
+          },
+          "Chiral_2D_LGBM_plus_TopK_SAE": {
+            "MAE": 0.2948,
+            "RMSE": 0.4204,
+            "MSE": 0.1768,
+            "R": 0.8399,
+            "R2": 0.7053,
+            "Spearman": 0.7872
+          },
+          "Chiral_2D_LGBM_plus_ESM2_PCA16": {
+            "MAE": 0.3141,
+            "RMSE": 0.4414,
+            "MSE": 0.1948,
+            "R": 0.822,
+            "R2": 0.6752,
+            "Spearman": 0.7606
+          },
+          "Chiral_2D_LGBM_plus_PAMPA_and_SAE": {
+            "MAE": 0.2986,
+            "RMSE": 0.4231,
+            "MSE": 0.179,
+            "R": 0.8377,
+            "R2": 0.7015,
+            "Spearman": 0.779
+          },
+          "ZeroShot_PAMPA_LGBM": {
+            "MAE": 0.9576,
+            "RMSE": 1.1037,
+            "MSE": 1.2182,
+            "R": 0.0425,
+            "R2": -1.031,
+            "Spearman": -0.036
+          }
+        },
+        "paired_bootstrap_2000": {
+          "Chiral_2D_vs_NonChiral_RF": {
+            "delta_MAE": {
+              "mean": -0.0244,
+              "ci95": [
+                -0.0432,
+                -0.0057
+              ],
+              "p_value": 0.008
+            },
+            "delta_RMSE": {
+              "mean": -0.0408,
+              "ci95": [
+                -0.0696,
+                -0.012
+              ],
+              "p_value": 0.003
+            },
+            "delta_R2": {
+              "mean": 0.0604,
+              "ci95": [
+                0.0172,
+                0.1033
+              ],
+              "p_value": 0.003
+            }
+          },
+          "PAMPA_Transfer_vs_Chiral_Scratch": {
+            "delta_MAE": {
+              "mean": -0.0008,
+              "ci95": [
+                -0.007,
+                0.0054
+              ],
+              "p_value": 0.833
+            },
+            "delta_RMSE": {
+              "mean": -0.0026,
+              "ci95": [
+                -0.0099,
+                0.0047
+              ],
+              "p_value": 0.491
+            },
+            "delta_R2": {
+              "mean": 0.0037,
+              "ci95": [
+                -0.0066,
+                0.0143
+              ],
+              "p_value": 0.491
+            }
+          },
+          "TopK_SAE_vs_Chiral_Scratch": {
+            "delta_MAE": {
+              "mean": -0.0038,
+              "ci95": [
+                -0.0098,
+                0.0023
+              ],
+              "p_value": 0.224
+            },
+            "delta_RMSE": {
+              "mean": -0.0029,
+              "ci95": [
+                -0.0109,
+                0.0053
+              ],
+              "p_value": 0.485
+            },
+            "delta_R2": {
+              "mean": 0.0041,
+              "ci95": [
+                -0.0075,
+                0.0156
+              ],
+              "p_value": 0.485
+            }
+          },
+          "ESM2_PCA16_vs_Chiral_Scratch": {
+            "delta_MAE": {
+              "mean": 0.0161,
+              "ci95": [
+                0.0061,
+                0.0259
+              ],
+              "p_value": 0.0
+            },
+            "delta_RMSE": {
+              "mean": 0.0185,
+              "ci95": [
+                0.0054,
+                0.031
+              ],
+              "p_value": 0.004
+            },
+            "delta_R2": {
+              "mean": -0.0268,
+              "ci95": [
+                -0.0463,
+                -0.0078
+              ],
+              "p_value": 0.004
+            }
+          },
+          "PAMPA_and_SAE_vs_Chiral_Scratch": {
+            "delta_MAE": {
+              "mean": 0.0002,
+              "ci95": [
+                -0.0078,
+                0.0082
+              ],
+              "p_value": 0.948
+            },
+            "delta_RMSE": {
+              "mean": -0.0001,
+              "ci95": [
+                -0.0102,
+                0.0094
+              ],
+              "p_value": 0.985
+            },
+            "delta_R2": {
+              "mean": 0.0001,
+              "ci95": [
+                -0.0135,
+                0.0142
+              ],
+              "p_value": 0.985
+            }
+          }
+        }
+      },
+      "5fold_Scaffold_OOD": {
+        "n_total": 630,
+        "n_conflict_excluded": 628,
+        "sae_mean_train_recon_r2": 0.9632,
+        "metrics_clamped_neg8_neg4": {
+          "NonChiral_2D_RF": {
+            "MAE": 0.4384,
+            "RMSE": 0.6029,
+            "MSE": 0.3635,
+            "R": 0.6286,
+            "R2": 0.3925,
+            "Spearman": 0.4907
+          },
+          "Chiral_2D_LGBM": {
+            "MAE": 0.4113,
+            "RMSE": 0.5646,
+            "MSE": 0.3188,
+            "R": 0.6881,
+            "R2": 0.4672,
+            "Spearman": 0.6041
+          },
+          "Chiral_2D_LGBM_plus_PAMPA_Transfer": {
+            "MAE": 0.4009,
+            "RMSE": 0.5524,
+            "MSE": 0.3052,
+            "R": 0.702,
+            "R2": 0.49,
+            "Spearman": 0.6267
+          },
+          "Chiral_2D_LGBM_plus_TopK_SAE": {
+            "MAE": 0.4101,
+            "RMSE": 0.576,
+            "MSE": 0.3318,
+            "R": 0.6751,
+            "R2": 0.4455,
+            "Spearman": 0.5951
+          },
+          "Chiral_2D_LGBM_plus_ESM2_PCA16": {
+            "MAE": 0.417,
+            "RMSE": 0.5842,
+            "MSE": 0.3413,
+            "R": 0.663,
+            "R2": 0.4297,
+            "Spearman": 0.5914
+          },
+          "Chiral_2D_LGBM_plus_PAMPA_and_SAE": {
+            "MAE": 0.409,
+            "RMSE": 0.5662,
+            "MSE": 0.3206,
+            "R": 0.6848,
+            "R2": 0.4642,
+            "Spearman": 0.6039
+          },
+          "ZeroShot_PAMPA_LGBM": {
+            "MAE": 0.9566,
+            "RMSE": 1.1029,
+            "MSE": 1.2163,
+            "R": 0.0428,
+            "R2": -1.0326,
+            "Spearman": -0.0367
+          }
+        },
+        "metrics_raw_unclamped": {
+          "NonChiral_2D_RF": {
+            "MAE": 0.4902,
+            "RMSE": 0.7543,
+            "MSE": 0.569,
+            "R": 0.6225,
+            "R2": 0.3776,
+            "Spearman": 0.4909
+          },
+          "Chiral_2D_LGBM": {
+            "MAE": 0.4631,
+            "RMSE": 0.7316,
+            "MSE": 0.5352,
+            "R": 0.6496,
+            "R2": 0.4146,
+            "Spearman": 0.6041
+          },
+          "Chiral_2D_LGBM_plus_PAMPA_Transfer": {
+            "MAE": 0.4527,
+            "RMSE": 0.7247,
+            "MSE": 0.5252,
+            "R": 0.6601,
+            "R2": 0.4256,
+            "Spearman": 0.6268
+          },
+          "Chiral_2D_LGBM_plus_TopK_SAE": {
+            "MAE": 0.4619,
+            "RMSE": 0.7431,
+            "MSE": 0.5523,
+            "R": 0.6339,
+            "R2": 0.396,
+            "Spearman": 0.5952
+          },
+          "Chiral_2D_LGBM_plus_ESM2_PCA16": {
+            "MAE": 0.4688,
+            "RMSE": 0.7504,
+            "MSE": 0.5631,
+            "R": 0.6252,
+            "R2": 0.3841,
+            "Spearman": 0.5914
+          },
+          "Chiral_2D_LGBM_plus_PAMPA_and_SAE": {
+            "MAE": 0.4607,
+            "RMSE": 0.7369,
+            "MSE": 0.5431,
+            "R": 0.642,
+            "R2": 0.406,
+            "Spearman": 0.604
+          },
+          "ZeroShot_PAMPA_LGBM": {
+            "MAE": 1.0084,
+            "RMSE": 1.2219,
+            "MSE": 1.4929,
+            "R": 0.0865,
+            "R2": -0.6329,
+            "Spearman": -0.0366
+          }
+        },
+        "metrics_conflict_excluded_clamped": {
+          "NonChiral_2D_RF": {
+            "MAE": 0.4383,
+            "RMSE": 0.6027,
+            "MSE": 0.3633,
+            "R": 0.63,
+            "R2": 0.3943,
+            "Spearman": 0.4933
+          },
+          "Chiral_2D_LGBM": {
+            "MAE": 0.4111,
+            "RMSE": 0.5648,
+            "MSE": 0.319,
+            "R": 0.6889,
+            "R2": 0.4682,
+            "Spearman": 0.6067
+          },
+          "Chiral_2D_LGBM_plus_PAMPA_Transfer": {
+            "MAE": 0.4011,
+            "RMSE": 0.5529,
+            "MSE": 0.3057,
+            "R": 0.7023,
+            "R2": 0.4903,
+            "Spearman": 0.6278
+          },
+          "Chiral_2D_LGBM_plus_TopK_SAE": {
+            "MAE": 0.4099,
+            "RMSE": 0.5762,
+            "MSE": 0.332,
+            "R": 0.676,
+            "R2": 0.4465,
+            "Spearman": 0.5976
+          },
+          "Chiral_2D_LGBM_plus_ESM2_PCA16": {
+            "MAE": 0.4169,
+            "RMSE": 0.5842,
+            "MSE": 0.3413,
+            "R": 0.6639,
+            "R2": 0.4309,
+            "Spearman": 0.5938
+          },
+          "Chiral_2D_LGBM_plus_PAMPA_and_SAE": {
+            "MAE": 0.4087,
+            "RMSE": 0.5664,
+            "MSE": 0.3208,
+            "R": 0.6856,
+            "R2": 0.4652,
+            "Spearman": 0.6063
+          },
+          "ZeroShot_PAMPA_LGBM": {
+            "MAE": 0.9576,
+            "RMSE": 1.1037,
+            "MSE": 1.2182,
+            "R": 0.0425,
+            "R2": -1.031,
+            "Spearman": -0.036
+          }
+        },
+        "paired_bootstrap_2000": {
+          "Chiral_2D_vs_NonChiral_RF": {
+            "delta_MAE": {
+              "mean": -0.0273,
+              "ci95": [
+                -0.0485,
+                -0.0057
+              ],
+              "p_value": 0.016
+            },
+            "delta_RMSE": {
+              "mean": -0.0384,
+              "ci95": [
+                -0.0656,
+                -0.0119
+              ],
+              "p_value": 0.001
+            },
+            "delta_R2": {
+              "mean": 0.0751,
+              "ci95": [
+                0.0229,
+                0.129
+              ],
+              "p_value": 0.001
+            }
+          },
+          "PAMPA_Transfer_vs_Chiral_Scratch": {
+            "delta_MAE": {
+              "mean": -0.0103,
+              "ci95": [
+                -0.0184,
+                -0.0027
+              ],
+              "p_value": 0.009
+            },
+            "delta_RMSE": {
+              "mean": -0.0122,
+              "ci95": [
+                -0.0232,
+                -0.0021
+              ],
+              "p_value": 0.026
+            },
+            "delta_R2": {
+              "mean": 0.0228,
+              "ci95": [
+                0.0037,
+                0.0447
+              ],
+              "p_value": 0.026
+            }
+          },
+          "TopK_SAE_vs_Chiral_Scratch": {
+            "delta_MAE": {
+              "mean": -0.0012,
+              "ci95": [
+                -0.0089,
+                0.0063
+              ],
+              "p_value": 0.759
+            },
+            "delta_RMSE": {
+              "mean": 0.0114,
+              "ci95": [
+                0.0021,
+                0.0207
+              ],
+              "p_value": 0.018
+            },
+            "delta_R2": {
+              "mean": -0.0217,
+              "ci95": [
+                -0.04,
+                -0.0038
+              ],
+              "p_value": 0.018
+            }
+          },
+          "ESM2_PCA16_vs_Chiral_Scratch": {
+            "delta_MAE": {
+              "mean": 0.0057,
+              "ci95": [
+                -0.0047,
+                0.0173
+              ],
+              "p_value": 0.303
+            },
+            "delta_RMSE": {
+              "mean": 0.0195,
+              "ci95": [
+                0.0073,
+                0.0323
+              ],
+              "p_value": 0.001
+            },
+            "delta_R2": {
+              "mean": -0.0374,
+              "ci95": [
+                -0.0621,
+                -0.0138
+              ],
+              "p_value": 0.001
+            }
+          },
+          "PAMPA_and_SAE_vs_Chiral_Scratch": {
+            "delta_MAE": {
+              "mean": -0.0023,
+              "ci95": [
+                -0.0097,
+                0.0056
+              ],
+              "p_value": 0.549
+            },
+            "delta_RMSE": {
+              "mean": 0.0017,
+              "ci95": [
+                -0.0086,
+                0.0124
+              ],
+              "p_value": 0.753
+            },
+            "delta_R2": {
+              "mean": -0.0032,
+              "ci95": [
+                -0.0228,
+                0.0162
+              ],
+              "p_value": 0.753
+            }
+          }
+        }
+      }
+    },
+    "RRCK": {
+      "evaluated_5fold_cv_ood": true,
+      "pampa_transfer_train_info": {
+        "n_pampa_total": 6889,
+        "n_pampa_excluded_overlap": 139,
+        "n_pampa_train_strict_nonoverlap": 6750,
+        "canonical_overlap_asserted_zero": true,
+        "connectivity_overlap_asserted_zero": true
+      },
+      "scaffold_ood_split_stats": {
+        "method": "hierarchical_average_linkage_chiral_morgan2",
+        "distance_threshold": -20,
+        "n_clusters": 20,
+        "largest_cluster_size": 50,
+        "fold_sizes": [
+          50,
+          32,
+          32,
+          31,
+          31
+        ],
+        "nn_tanimoto_mean": 0.641,
+        "nn_tanimoto_median": 0.6619,
+        "nn_tanimoto_p90": 0.7691,
+        "nn_tanimoto_max": 0.8475,
+        "frac_test_le_050": 0.142,
+        "frac_test_le_060": 0.2045
+      },
+      "5fold_Stratified_CV": {
+        "n_total": 176,
+        "n_conflict_excluded": 170,
+        "sae_mean_train_recon_r2": 0.9441,
+        "metrics_clamped_neg8_neg4": {
+          "NonChiral_2D_RF": {
+            "MAE": 0.3692,
+            "RMSE": 0.4851,
+            "MSE": 0.2353,
+            "R": 0.6815,
+            "R2": 0.4636,
+            "Spearman": 0.6775
+          },
+          "Chiral_2D_LGBM": {
+            "MAE": 0.2983,
+            "RMSE": 0.4056,
+            "MSE": 0.1645,
+            "R": 0.7925,
+            "R2": 0.6251,
+            "Spearman": 0.7992
+          },
+          "Chiral_2D_LGBM_plus_PAMPA_Transfer": {
+            "MAE": 0.299,
+            "RMSE": 0.4131,
+            "MSE": 0.1707,
+            "R": 0.7833,
+            "R2": 0.611,
+            "Spearman": 0.7873
+          },
+          "Chiral_2D_LGBM_plus_TopK_SAE": {
+            "MAE": 0.2919,
+            "RMSE": 0.4024,
+            "MSE": 0.162,
+            "R": 0.7952,
+            "R2": 0.6309,
+            "Spearman": 0.8009
+          },
+          "Chiral_2D_LGBM_plus_ESM2_PCA16": {
+            "MAE": 0.2942,
+            "RMSE": 0.4011,
+            "MSE": 0.1609,
+            "R": 0.7966,
+            "R2": 0.6333,
+            "Spearman": 0.7992
+          },
+          "Chiral_2D_LGBM_plus_PAMPA_and_SAE": {
+            "MAE": 0.299,
+            "RMSE": 0.415,
+            "MSE": 0.1722,
+            "R": 0.7805,
+            "R2": 0.6075,
+            "Spearman": 0.7898
+          },
+          "ZeroShot_PAMPA_LGBM": {
+            "MAE": 0.543,
+            "RMSE": 0.6727,
+            "MSE": 0.4525,
+            "R": 0.4487,
+            "R2": -0.0314,
+            "Spearman": 0.4193
+          }
+        },
+        "metrics_raw_unclamped": {
+          "NonChiral_2D_RF": {
+            "MAE": 0.3806,
+            "RMSE": 0.5364,
+            "MSE": 0.2878,
+            "R": 0.6669,
+            "R2": 0.4403,
+            "Spearman": 0.6775
+          },
+          "Chiral_2D_LGBM": {
+            "MAE": 0.3096,
+            "RMSE": 0.4697,
+            "MSE": 0.2206,
+            "R": 0.7587,
+            "R2": 0.571,
+            "Spearman": 0.7992
+          },
+          "Chiral_2D_LGBM_plus_PAMPA_Transfer": {
+            "MAE": 0.3104,
+            "RMSE": 0.475,
+            "MSE": 0.2256,
+            "R": 0.7515,
+            "R2": 0.5612,
+            "Spearman": 0.7873
+          },
+          "Chiral_2D_LGBM_plus_TopK_SAE": {
+            "MAE": 0.3032,
+            "RMSE": 0.4668,
+            "MSE": 0.2179,
+            "R": 0.7614,
+            "R2": 0.5762,
+            "Spearman": 0.8009
+          },
+          "Chiral_2D_LGBM_plus_ESM2_PCA16": {
+            "MAE": 0.3055,
+            "RMSE": 0.4691,
+            "MSE": 0.22,
+            "R": 0.7587,
+            "R2": 0.572,
+            "Spearman": 0.7992
+          },
+          "Chiral_2D_LGBM_plus_PAMPA_and_SAE": {
+            "MAE": 0.3104,
+            "RMSE": 0.4782,
+            "MSE": 0.2287,
+            "R": 0.7473,
+            "R2": 0.5552,
+            "Spearman": 0.7898
+          },
+          "ZeroShot_PAMPA_LGBM": {
+            "MAE": 0.5544,
+            "RMSE": 0.711,
+            "MSE": 0.5055,
+            "R": 0.4375,
+            "R2": 0.0168,
+            "Spearman": 0.4193
+          }
+        },
+        "metrics_conflict_excluded_clamped": {
+          "NonChiral_2D_RF": {
+            "MAE": 0.3729,
+            "RMSE": 0.4894,
+            "MSE": 0.2395,
+            "R": 0.6803,
+            "R2": 0.462,
+            "Spearman": 0.6763
+          },
+          "Chiral_2D_LGBM": {
+            "MAE": 0.2997,
+            "RMSE": 0.4071,
+            "MSE": 0.1657,
+            "R": 0.7939,
+            "R2": 0.6278,
+            "Spearman": 0.8007
+          },
+          "Chiral_2D_LGBM_plus_PAMPA_Transfer": {
+            "MAE": 0.2989,
+            "RMSE": 0.4133,
+            "MSE": 0.1708,
+            "R": 0.7863,
+            "R2": 0.6162,
+            "Spearman": 0.7887
+          },
+          "Chiral_2D_LGBM_plus_TopK_SAE": {
+            "MAE": 0.2922,
+            "RMSE": 0.4033,
+            "MSE": 0.1626,
+            "R": 0.7974,
+            "R2": 0.6347,
+            "Spearman": 0.8034
+          },
+          "Chiral_2D_LGBM_plus_ESM2_PCA16": {
+            "MAE": 0.2953,
+            "RMSE": 0.4012,
+            "MSE": 0.161,
+            "R": 0.7997,
+            "R2": 0.6384,
+            "Spearman": 0.803
+          },
+          "Chiral_2D_LGBM_plus_PAMPA_and_SAE": {
+            "MAE": 0.2989,
+            "RMSE": 0.4156,
+            "MSE": 0.1727,
+            "R": 0.7832,
+            "R2": 0.612,
+            "Spearman": 0.7922
+          },
+          "ZeroShot_PAMPA_LGBM": {
+            "MAE": 0.5523,
+            "RMSE": 0.6815,
+            "MSE": 0.4645,
+            "R": 0.445,
+            "R2": -0.0434,
+            "Spearman": 0.4155
+          }
+        },
+        "paired_bootstrap_2000": {
+          "Chiral_2D_vs_NonChiral_RF": {
+            "delta_MAE": {
+              "mean": -0.0709,
+              "ci95": [
+                -0.1029,
+                -0.0384
+              ],
+              "p_value": 0.0
+            },
+            "delta_RMSE": {
+              "mean": -0.0794,
+              "ci95": [
+                -0.1193,
+                -0.0402
+              ],
+              "p_value": 0.0
+            },
+            "delta_R2": {
+              "mean": 0.1625,
+              "ci95": [
+                0.0779,
+                0.2561
+              ],
+              "p_value": 0.0
+            }
+          },
+          "PAMPA_Transfer_vs_Chiral_Scratch": {
+            "delta_MAE": {
+              "mean": 0.0008,
+              "ci95": [
+                -0.0111,
+                0.0124
+              ],
+              "p_value": 0.888
+            },
+            "delta_RMSE": {
+              "mean": 0.0076,
+              "ci95": [
+                -0.0062,
+                0.0224
+              ],
+              "p_value": 0.311
+            },
+            "delta_R2": {
+              "mean": -0.0145,
+              "ci95": [
+                -0.0442,
+                0.011
+              ],
+              "p_value": 0.311
+            }
+          },
+          "TopK_SAE_vs_Chiral_Scratch": {
+            "delta_MAE": {
+              "mean": -0.0065,
+              "ci95": [
+                -0.0157,
+                0.0035
+              ],
+              "p_value": 0.167
+            },
+            "delta_RMSE": {
+              "mean": -0.0032,
+              "ci95": [
+                -0.0124,
+                0.006
+              ],
+              "p_value": 0.484
+            },
+            "delta_R2": {
+              "mean": 0.006,
+              "ci95": [
+                -0.0109,
+                0.023
+              ],
+              "p_value": 0.484
+            }
+          },
+          "ESM2_PCA16_vs_Chiral_Scratch": {
+            "delta_MAE": {
+              "mean": -0.004,
+              "ci95": [
+                -0.0241,
+                0.0149
+              ],
+              "p_value": 0.699
+            },
+            "delta_RMSE": {
+              "mean": -0.0046,
+              "ci95": [
+                -0.0268,
+                0.0163
+              ],
+              "p_value": 0.712
+            },
+            "delta_R2": {
+              "mean": 0.0087,
+              "ci95": [
+                -0.0296,
+                0.0504
+              ],
+              "p_value": 0.712
+            }
+          },
+          "PAMPA_and_SAE_vs_Chiral_Scratch": {
+            "delta_MAE": {
+              "mean": 0.0006,
+              "ci95": [
+                -0.0112,
+                0.0124
+              ],
+              "p_value": 0.915
+            },
+            "delta_RMSE": {
+              "mean": 0.0092,
+              "ci95": [
+                -0.003,
+                0.0221
+              ],
+              "p_value": 0.157
+            },
+            "delta_R2": {
+              "mean": -0.0174,
+              "ci95": [
+                -0.0424,
+                0.0056
+              ],
+              "p_value": 0.157
+            }
+          }
+        }
+      },
+      "5fold_Scaffold_OOD": {
+        "n_total": 176,
+        "n_conflict_excluded": 170,
+        "sae_mean_train_recon_r2": 0.9475,
+        "metrics_clamped_neg8_neg4": {
+          "NonChiral_2D_RF": {
+            "MAE": 0.5434,
+            "RMSE": 0.6724,
+            "MSE": 0.4521,
+            "R": 0.2136,
+            "R2": -0.0303,
+            "Spearman": 0.2198
+          },
+          "Chiral_2D_LGBM": {
+            "MAE": 0.4677,
+            "RMSE": 0.6072,
+            "MSE": 0.3686,
+            "R": 0.5084,
+            "R2": 0.1598,
+            "Spearman": 0.5179
+          },
+          "Chiral_2D_LGBM_plus_PAMPA_Transfer": {
+            "MAE": 0.4834,
+            "RMSE": 0.6311,
+            "MSE": 0.3983,
+            "R": 0.483,
+            "R2": 0.0921,
+            "Spearman": 0.5032
+          },
+          "Chiral_2D_LGBM_plus_TopK_SAE": {
+            "MAE": 0.4852,
+            "RMSE": 0.6261,
+            "MSE": 0.392,
+            "R": 0.4836,
+            "R2": 0.1065,
+            "Spearman": 0.4872
+          },
+          "Chiral_2D_LGBM_plus_ESM2_PCA16": {
+            "MAE": 0.4907,
+            "RMSE": 0.6347,
+            "MSE": 0.4029,
+            "R": 0.4192,
+            "R2": 0.0818,
+            "Spearman": 0.4474
+          },
+          "Chiral_2D_LGBM_plus_PAMPA_and_SAE": {
+            "MAE": 0.4755,
+            "RMSE": 0.6178,
+            "MSE": 0.3817,
+            "R": 0.4892,
+            "R2": 0.13,
+            "Spearman": 0.4897
+          },
+          "ZeroShot_PAMPA_LGBM": {
+            "MAE": 0.543,
+            "RMSE": 0.6727,
+            "MSE": 0.4525,
+            "R": 0.4487,
+            "R2": -0.0314,
+            "Spearman": 0.4193
+          }
+        },
+        "metrics_raw_unclamped": {
+          "NonChiral_2D_RF": {
+            "MAE": 0.5548,
+            "RMSE": 0.7262,
+            "MSE": 0.5274,
+            "R": 0.2041,
+            "R2": -0.0258,
+            "Spearman": 0.2198
+          },
+          "Chiral_2D_LGBM": {
+            "MAE": 0.4791,
+            "RMSE": 0.6557,
+            "MSE": 0.4299,
+            "R": 0.4874,
+            "R2": 0.1638,
+            "Spearman": 0.5179
+          },
+          "Chiral_2D_LGBM_plus_PAMPA_Transfer": {
+            "MAE": 0.4947,
+            "RMSE": 0.6782,
+            "MSE": 0.4599,
+            "R": 0.4631,
+            "R2": 0.1054,
+            "Spearman": 0.5032
+          },
+          "Chiral_2D_LGBM_plus_TopK_SAE": {
+            "MAE": 0.4966,
+            "RMSE": 0.673,
+            "MSE": 0.4529,
+            "R": 0.4654,
+            "R2": 0.119,
+            "Spearman": 0.4872
+          },
+          "Chiral_2D_LGBM_plus_ESM2_PCA16": {
+            "MAE": 0.502,
+            "RMSE": 0.6945,
+            "MSE": 0.4824,
+            "R": 0.3817,
+            "R2": 0.0618,
+            "Spearman": 0.4474
+          },
+          "Chiral_2D_LGBM_plus_PAMPA_and_SAE": {
+            "MAE": 0.4868,
+            "RMSE": 0.6663,
+            "MSE": 0.444,
+            "R": 0.4688,
+            "R2": 0.1365,
+            "Spearman": 0.4897
+          },
+          "ZeroShot_PAMPA_LGBM": {
+            "MAE": 0.5544,
+            "RMSE": 0.711,
+            "MSE": 0.5055,
+            "R": 0.4375,
+            "R2": 0.0168,
+            "Spearman": 0.4193
+          }
+        },
+        "metrics_conflict_excluded_clamped": {
+          "NonChiral_2D_RF": {
+            "MAE": 0.5498,
+            "RMSE": 0.6765,
+            "MSE": 0.4577,
+            "R": 0.2141,
+            "R2": -0.0281,
+            "Spearman": 0.2176
+          },
+          "Chiral_2D_LGBM": {
+            "MAE": 0.4701,
+            "RMSE": 0.6052,
+            "MSE": 0.3663,
+            "R": 0.5187,
+            "R2": 0.1772,
+            "Spearman": 0.5278
+          },
+          "Chiral_2D_LGBM_plus_PAMPA_Transfer": {
+            "MAE": 0.4844,
+            "RMSE": 0.6285,
+            "MSE": 0.395,
+            "R": 0.4938,
+            "R2": 0.1128,
+            "Spearman": 0.5123
+          },
+          "Chiral_2D_LGBM_plus_TopK_SAE": {
+            "MAE": 0.4859,
+            "RMSE": 0.6246,
+            "MSE": 0.3902,
+            "R": 0.4924,
+            "R2": 0.1236,
+            "Spearman": 0.4919
+          },
+          "Chiral_2D_LGBM_plus_ESM2_PCA16": {
+            "MAE": 0.4951,
+            "RMSE": 0.6347,
+            "MSE": 0.4029,
+            "R": 0.4289,
+            "R2": 0.0951,
+            "Spearman": 0.4565
+          },
+          "Chiral_2D_LGBM_plus_PAMPA_and_SAE": {
+            "MAE": 0.4765,
+            "RMSE": 0.6159,
+            "MSE": 0.3793,
+            "R": 0.4986,
+            "R2": 0.1479,
+            "Spearman": 0.4961
+          },
+          "ZeroShot_PAMPA_LGBM": {
+            "MAE": 0.5523,
+            "RMSE": 0.6815,
+            "MSE": 0.4645,
+            "R": 0.445,
+            "R2": -0.0434,
+            "Spearman": 0.4155
+          }
+        },
+        "paired_bootstrap_2000": {
+          "Chiral_2D_vs_NonChiral_RF": {
+            "delta_MAE": {
+              "mean": -0.0753,
+              "ci95": [
+                -0.1262,
+                -0.022
+              ],
+              "p_value": 0.005
+            },
+            "delta_RMSE": {
+              "mean": -0.0647,
+              "ci95": [
+                -0.1255,
+                -0.0011
+              ],
+              "p_value": 0.045
+            },
+            "delta_R2": {
+              "mean": 0.1865,
+              "ci95": [
+                0.0034,
+                0.349
+              ],
+              "p_value": 0.045
+            }
+          },
+          "PAMPA_Transfer_vs_Chiral_Scratch": {
+            "delta_MAE": {
+              "mean": 0.0154,
+              "ci95": [
+                0.0022,
+                0.0287
+              ],
+              "p_value": 0.021
+            },
+            "delta_RMSE": {
+              "mean": 0.0238,
+              "ci95": [
+                0.0117,
+                0.0359
+              ],
+              "p_value": 0.0
+            },
+            "delta_R2": {
+              "mean": -0.0679,
+              "ci95": [
+                -0.1109,
+                -0.0326
+              ],
+              "p_value": 0.0
+            }
+          },
+          "TopK_SAE_vs_Chiral_Scratch": {
+            "delta_MAE": {
+              "mean": 0.0168,
+              "ci95": [
+                -0.0023,
+                0.0346
+              ],
+              "p_value": 0.079
+            },
+            "delta_RMSE": {
+              "mean": 0.0186,
+              "ci95": [
+                -0.0016,
+                0.0394
+              ],
+              "p_value": 0.078
+            },
+            "delta_R2": {
+              "mean": -0.0528,
+              "ci95": [
+                -0.1154,
+                0.0047
+              ],
+              "p_value": 0.078
+            }
+          },
+          "ESM2_PCA16_vs_Chiral_Scratch": {
+            "delta_MAE": {
+              "mean": 0.0223,
+              "ci95": [
+                -0.0055,
+                0.0502
+              ],
+              "p_value": 0.115
+            },
+            "delta_RMSE": {
+              "mean": 0.0264,
+              "ci95": [
+                -0.0106,
+                0.0678
+              ],
+              "p_value": 0.181
+            },
+            "delta_R2": {
+              "mean": -0.073,
+              "ci95": [
+                -0.1787,
+                0.0327
+              ],
+              "p_value": 0.181
+            }
+          },
+          "PAMPA_and_SAE_vs_Chiral_Scratch": {
+            "delta_MAE": {
+              "mean": 0.0074,
+              "ci95": [
+                -0.0097,
+                0.0253
+              ],
+              "p_value": 0.413
+            },
+            "delta_RMSE": {
+              "mean": 0.0104,
+              "ci95": [
+                -0.0079,
+                0.03
+              ],
+              "p_value": 0.275
+            },
+            "delta_R2": {
+              "mean": -0.0293,
+              "ci95": [
+                -0.0871,
+                0.0216
+              ],
+              "p_value": 0.275
+            }
+          }
+        }
+      }
+    },
+    "MDCK": {
+      "evaluated_5fold_cv_ood": false,
+      "reason": "N=40 < 50 minimum threshold for reliable 5-fold CV/OOD.",
+      "pampa_transfer_train_info": {
+        "n_pampa_total": 6889,
+        "n_pampa_excluded_overlap": 563,
+        "n_pampa_train_strict_nonoverlap": 6326,
+        "canonical_overlap_asserted_zero": true,
+        "connectivity_overlap_asserted_zero": true
+      },
+      "zero_shot_pampa_transfer_clamped": {
+        "MAE": 0.5468,
+        "RMSE": 0.6766,
+        "MSE": 0.4578,
+        "R": 0.5837,
+        "R2": 0.0499,
+        "Spearman": 0.5188
+      },
+      "zero_shot_pampa_transfer_raw": {
+        "MAE": 0.5468,
+        "RMSE": 0.6766,
+        "MSE": 0.4578,
+        "R": 0.5837,
+        "R2": 0.0499,
+        "Spearman": 0.5188
+      }
+    }
+  }
+}

@@ -1,0 +1,1045 @@
+{
+  "timestamp_utc": "2026-11-25T18:32:18.761877+00:00",
+  "r2_refined_stats": {
+    "method": "hierarchical_average_linkage_chiral_morgan2",
+    "distance_threshold": 0.45,
+    "n_clusters": 108,
+    "largest_cluster_size": 1221,
+    "fold_sizes": [
+      1378,
+      1378,
+      1378,
+      1378,
+      1377
+    ],
+    "nn_tanimoto_mean": 0.7541,
+    "nn_tanimoto_median": 0.7765,
+    "nn_tanimoto_p90": 0.8333,
+    "nn_tanimoto_max": 0.9213,
+    "frac_test_le_050": 0.0126,
+    "frac_test_le_060": 0.0427
+  },
+  "regimes": {
+    "R1_KS_Test_Clamped": {
+      "RF_NonChiral_FP": {
+        "MAE": 0.5161,
+        "RMSE": 0.6729,
+        "MSE": 0.4528,
+        "R": 0.7803,
+        "R2": 0.5941,
+        "Spearman": 0.7746
+      },
+      "RF_Chiral_PhysChem": {
+        "MAE": 0.4292,
+        "RMSE": 0.5982,
+        "MSE": 0.3579,
+        "R": 0.83,
+        "R2": 0.6792,
+        "Spearman": 0.8346
+      },
+      "XGB_Chiral_PhysChem": {
+        "MAE": 0.3936,
+        "RMSE": 0.5479,
+        "MSE": 0.3001,
+        "R": 0.8567,
+        "R2": 0.7309,
+        "Spearman": 0.8578
+      },
+      "LGBM_Chiral_PhysChem": {
+        "MAE": 0.3793,
+        "RMSE": 0.5305,
+        "MSE": 0.2814,
+        "R": 0.865,
+        "R2": 0.7478,
+        "Spearman": 0.8652
+      }
+    },
+    "R1_10Fold_CV_Clamped": {
+      "RF_NonChiral_FP": {
+        "all": {
+          "MAE": 0.4016,
+          "RMSE": 0.5631,
+          "MSE": 0.3171,
+          "R": 0.7488,
+          "R2": 0.5606,
+          "Spearman": 0.7614
+        },
+        "conflict_excluded_sd_le_05": {
+          "MAE": 0.401,
+          "RMSE": 0.5623,
+          "MSE": 0.3162,
+          "R": 0.7492,
+          "R2": 0.5613,
+          "Spearman": 0.7616
+        }
+      },
+      "RF_Chiral_PhysChem": {
+        "all": {
+          "MAE": 0.3354,
+          "RMSE": 0.4957,
+          "MSE": 0.2457,
+          "R": 0.8129,
+          "R2": 0.6596,
+          "Spearman": 0.8318
+        },
+        "conflict_excluded_sd_le_05": {
+          "MAE": 0.3347,
+          "RMSE": 0.4947,
+          "MSE": 0.2447,
+          "R": 0.8134,
+          "R2": 0.6605,
+          "Spearman": 0.8322
+        }
+      },
+      "XGB_Chiral_PhysChem": {
+        "all": {
+          "MAE": 0.3158,
+          "RMSE": 0.4756,
+          "MSE": 0.2262,
+          "R": 0.8286,
+          "R2": 0.6866,
+          "Spearman": 0.8491
+        },
+        "conflict_excluded_sd_le_05": {
+          "MAE": 0.3151,
+          "RMSE": 0.4745,
+          "MSE": 0.2252,
+          "R": 0.8292,
+          "R2": 0.6876,
+          "Spearman": 0.8495
+        }
+      },
+      "LGBM_Chiral_PhysChem": {
+        "all": {
+          "MAE": 0.318,
+          "RMSE": 0.4776,
+          "MSE": 0.2281,
+          "R": 0.8272,
+          "R2": 0.6839,
+          "Spearman": 0.8458
+        },
+        "conflict_excluded_sd_le_05": {
+          "MAE": 0.3174,
+          "RMSE": 0.4769,
+          "MSE": 0.2274,
+          "R": 0.8276,
+          "R2": 0.6845,
+          "Spearman": 0.8461
+        }
+      }
+    },
+    "R2_Hierarchical_OOD_Clamped": {
+      "RF_NonChiral_FP": {
+        "all": {
+          "MAE": 0.5536,
+          "RMSE": 0.7316,
+          "MSE": 0.5352,
+          "R": 0.5147,
+          "R2": 0.2585,
+          "Spearman": 0.5516
+        },
+        "conflict_excluded_sd_le_05": {
+          "MAE": 0.5529,
+          "RMSE": 0.7307,
+          "MSE": 0.534,
+          "R": 0.5157,
+          "R2": 0.2592,
+          "Spearman": 0.5528
+        }
+      },
+      "RF_Chiral_PhysChem": {
+        "all": {
+          "MAE": 0.5108,
+          "RMSE": 0.6917,
+          "MSE": 0.4784,
+          "R": 0.5816,
+          "R2": 0.3372,
+          "Spearman": 0.6107
+        },
+        "conflict_excluded_sd_le_05": {
+          "MAE": 0.51,
+          "RMSE": 0.6907,
+          "MSE": 0.4771,
+          "R": 0.5825,
+          "R2": 0.3382,
+          "Spearman": 0.612
+        }
+      },
+      "XGB_Chiral_PhysChem": {
+        "all": {
+          "MAE": 0.494,
+          "RMSE": 0.676,
+          "MSE": 0.457,
+          "R": 0.6071,
+          "R2": 0.3668,
+          "Spearman": 0.6235
+        },
+        "conflict_excluded_sd_le_05": {
+          "MAE": 0.4932,
+          "RMSE": 0.675,
+          "MSE": 0.4556,
+          "R": 0.6079,
+          "R2": 0.368,
+          "Spearman": 0.6247
+        }
+      },
+      "LGBM_Chiral_PhysChem": {
+        "all": {
+          "MAE": 0.4814,
+          "RMSE": 0.6664,
+          "MSE": 0.4441,
+          "R": 0.6236,
+          "R2": 0.3848,
+          "Spearman": 0.6457
+        },
+        "conflict_excluded_sd_le_05": {
+          "MAE": 0.4807,
+          "RMSE": 0.6654,
+          "MSE": 0.4427,
+          "R": 0.6243,
+          "R2": 0.3858,
+          "Spearman": 0.647
+        }
+      }
+    },
+    "R2_Hierarchical_OOD_Raw": {
+      "RF_NonChiral_FP": {
+        "all": {
+          "MAE": 0.6569,
+          "RMSE": 0.9772,
+          "MSE": 0.9549,
+          "R": 0.4519,
+          "R2": 0.2004,
+          "Spearman": 0.5368
+        },
+        "conflict_excluded_sd_le_05": {
+          "MAE": 0.6565,
+          "RMSE": 0.977,
+          "MSE": 0.9546,
+          "R": 0.4523,
+          "R2": 0.2006,
+          "Spearman": 0.5379
+        }
+      },
+      "RF_Chiral_PhysChem": {
+        "all": {
+          "MAE": 0.6076,
+          "RMSE": 0.9383,
+          "MSE": 0.8805,
+          "R": 0.5129,
+          "R2": 0.2627,
+          "Spearman": 0.6003
+        },
+        "conflict_excluded_sd_le_05": {
+          "MAE": 0.607,
+          "RMSE": 0.9381,
+          "MSE": 0.8799,
+          "R": 0.5134,
+          "R2": 0.2632,
+          "Spearman": 0.6017
+        }
+      },
+      "XGB_Chiral_PhysChem": {
+        "all": {
+          "MAE": 0.5953,
+          "RMSE": 0.9287,
+          "MSE": 0.8625,
+          "R": 0.5315,
+          "R2": 0.2777,
+          "Spearman": 0.6208
+        },
+        "conflict_excluded_sd_le_05": {
+          "MAE": 0.5948,
+          "RMSE": 0.9285,
+          "MSE": 0.8621,
+          "R": 0.5318,
+          "R2": 0.2781,
+          "Spearman": 0.6221
+        }
+      },
+      "LGBM_Chiral_PhysChem": {
+        "all": {
+          "MAE": 0.5847,
+          "RMSE": 0.9228,
+          "MSE": 0.8516,
+          "R": 0.5424,
+          "R2": 0.2868,
+          "Spearman": 0.6329
+        },
+        "conflict_excluded_sd_le_05": {
+          "MAE": 0.5843,
+          "RMSE": 0.9225,
+          "MSE": 0.8511,
+          "R": 0.5427,
+          "R2": 0.2873,
+          "Spearman": 0.6342
+        }
+      }
+    },
+    "R3_Leave_Source_Out_Clamped": {
+      "RF_NonChiral_FP": {
+        "all": {
+          "MAE": 0.6245,
+          "RMSE": 0.8482,
+          "MSE": 0.7194,
+          "R": 0.188,
+          "R2": 0.0033,
+          "Spearman": 0.2096
+        },
+        "conflict_excluded_sd_le_05": {
+          "MAE": 0.6239,
+          "RMSE": 0.8475,
+          "MSE": 0.7183,
+          "R": 0.1874,
+          "R2": 0.0034,
+          "Spearman": 0.209
+        }
+      },
+      "RF_Chiral_PhysChem": {
+        "all": {
+          "MAE": 0.6595,
+          "RMSE": 0.899,
+          "MSE": 0.8082,
+          "R": 0.1151,
+          "R2": -0.1197,
+          "Spearman": 0.1367
+        },
+        "conflict_excluded_sd_le_05": {
+          "MAE": 0.6591,
+          "RMSE": 0.8988,
+          "MSE": 0.8078,
+          "R": 0.1131,
+          "R2": -0.1206,
+          "Spearman": 0.1361
+        }
+      },
+      "XGB_Chiral_PhysChem": {
+        "all": {
+          "MAE": 0.6664,
+          "RMSE": 0.8982,
+          "MSE": 0.8068,
+          "R": 0.18,
+          "R2": -0.1177,
+          "Spearman": 0.172
+        },
+        "conflict_excluded_sd_le_05": {
+          "MAE": 0.6659,
+          "RMSE": 0.8976,
+          "MSE": 0.8057,
+          "R": 0.1787,
+          "R2": -0.1178,
+          "Spearman": 0.1718
+        }
+      },
+      "LGBM_Chiral_PhysChem": {
+        "all": {
+          "MAE": 0.6707,
+          "RMSE": 0.9116,
+          "MSE": 0.831,
+          "R": 0.1406,
+          "R2": -0.1514,
+          "Spearman": 0.1418
+        },
+        "conflict_excluded_sd_le_05": {
+          "MAE": 0.6704,
+          "RMSE": 0.9115,
+          "MSE": 0.8309,
+          "R": 0.1384,
+          "R2": -0.1527,
+          "Spearman": 0.1408
+        }
+      }
+    }
+  },
+  "bootstrap_vs_RF_NonChiral": {
+    "R1_10Fold_CV_Clamped": {
+      "RF_Chiral_PhysChem": {
+        "delta_MAE": {
+          "mean": -0.0663,
+          "ci95": [
+            -0.0715,
+            -0.0609
+          ],
+          "p_value": 0.0
+        },
+        "delta_RMSE": {
+          "mean": -0.0676,
+          "ci95": [
+            -0.0748,
+            -0.0599
+          ],
+          "p_value": 0.0
+        },
+        "delta_R2": {
+          "mean": 0.0991,
+          "ci95": [
+            0.0878,
+            0.1102
+          ],
+          "p_value": 0.0
+        }
+      },
+      "XGB_Chiral_PhysChem": {
+        "delta_MAE": {
+          "mean": -0.0859,
+          "ci95": [
+            -0.0924,
+            -0.0793
+          ],
+          "p_value": 0.0
+        },
+        "delta_RMSE": {
+          "mean": -0.0877,
+          "ci95": [
+            -0.0973,
+            -0.0783
+          ],
+          "p_value": 0.0
+        },
+        "delta_R2": {
+          "mean": 0.1262,
+          "ci95": [
+            0.113,
+            0.1397
+          ],
+          "p_value": 0.0
+        }
+      },
+      "LGBM_Chiral_PhysChem": {
+        "delta_MAE": {
+          "mean": -0.0837,
+          "ci95": [
+            -0.0902,
+            -0.0769
+          ],
+          "p_value": 0.0
+        },
+        "delta_RMSE": {
+          "mean": -0.0857,
+          "ci95": [
+            -0.0952,
+            -0.0757
+          ],
+          "p_value": 0.0
+        },
+        "delta_R2": {
+          "mean": 0.1235,
+          "ci95": [
+            0.1096,
+            0.1371
+          ],
+          "p_value": 0.0
+        }
+      }
+    },
+    "R2_Hierarchical_OOD_Clamped": {
+      "RF_Chiral_PhysChem": {
+        "delta_MAE": {
+          "mean": -0.0429,
+          "ci95": [
+            -0.05,
+            -0.0358
+          ],
+          "p_value": 0.0
+        },
+        "delta_RMSE": {
+          "mean": -0.0401,
+          "ci95": [
+            -0.0485,
+            -0.0314
+          ],
+          "p_value": 0.0
+        },
+        "delta_R2": {
+          "mean": 0.0791,
+          "ci95": [
+            0.0618,
+            0.0955
+          ],
+          "p_value": 0.0
+        }
+      },
+      "XGB_Chiral_PhysChem": {
+        "delta_MAE": {
+          "mean": -0.0598,
+          "ci95": [
+            -0.0681,
+            -0.0516
+          ],
+          "p_value": 0.0
+        },
+        "delta_RMSE": {
+          "mean": -0.0557,
+          "ci95": [
+            -0.0655,
+            -0.0458
+          ],
+          "p_value": 0.0
+        },
+        "delta_R2": {
+          "mean": 0.1087,
+          "ci95": [
+            0.0892,
+            0.1268
+          ],
+          "p_value": 0.0
+        }
+      },
+      "LGBM_Chiral_PhysChem": {
+        "delta_MAE": {
+          "mean": -0.0724,
+          "ci95": [
+            -0.0806,
+            -0.0635
+          ],
+          "p_value": 0.0
+        },
+        "delta_RMSE": {
+          "mean": -0.0654,
+          "ci95": [
+            -0.0759,
+            -0.0549
+          ],
+          "p_value": 0.0
+        },
+        "delta_R2": {
+          "mean": 0.1267,
+          "ci95": [
+            0.1069,
+            0.1465
+          ],
+          "p_value": 0.0
+        }
+      }
+    },
+    "R2_Hierarchical_OOD_Raw": {
+      "RF_Chiral_PhysChem": {
+        "delta_MAE": {
+          "mean": -0.0495,
+          "ci95": [
+            -0.0573,
+            -0.0414
+          ],
+          "p_value": 0.0
+        },
+        "delta_RMSE": {
+          "mean": -0.039,
+          "ci95": [
+            -0.0492,
+            -0.029
+          ],
+          "p_value": 0.0
+        },
+        "delta_R2": {
+          "mean": 0.0626,
+          "ci95": [
+            0.0462,
+            0.0795
+          ],
+          "p_value": 0.0
+        }
+      },
+      "XGB_Chiral_PhysChem": {
+        "delta_MAE": {
+          "mean": -0.0618,
+          "ci95": [
+            -0.0713,
+            -0.0517
+          ],
+          "p_value": 0.0
+        },
+        "delta_RMSE": {
+          "mean": -0.0487,
+          "ci95": [
+            -0.0619,
+            -0.0345
+          ],
+          "p_value": 0.0
+        },
+        "delta_R2": {
+          "mean": 0.0777,
+          "ci95": [
+            0.0556,
+            0.0987
+          ],
+          "p_value": 0.0
+        }
+      },
+      "LGBM_Chiral_PhysChem": {
+        "delta_MAE": {
+          "mean": -0.0725,
+          "ci95": [
+            -0.0825,
+            -0.0623
+          ],
+          "p_value": 0.0
+        },
+        "delta_RMSE": {
+          "mean": -0.0546,
+          "ci95": [
+            -0.0687,
+            -0.0398
+          ],
+          "p_value": 0.0
+        },
+        "delta_R2": {
+          "mean": 0.0869,
+          "ci95": [
+            0.0638,
+            0.1087
+          ],
+          "p_value": 0.0
+        }
+      }
+    },
+    "R3_Leave_Source_Out_Clamped": {
+      "RF_Chiral_PhysChem": {
+        "delta_MAE": {
+          "mean": 0.035,
+          "ci95": [
+            0.028,
+            0.0421
+          ],
+          "p_value": 0.0
+        },
+        "delta_RMSE": {
+          "mean": 0.051,
+          "ci95": [
+            0.042,
+            0.0596
+          ],
+          "p_value": 0.0
+        },
+        "delta_R2": {
+          "mean": -0.1234,
+          "ci95": [
+            -0.1446,
+            -0.1012
+          ],
+          "p_value": 0.0
+        }
+      },
+      "XGB_Chiral_PhysChem": {
+        "delta_MAE": {
+          "mean": 0.042,
+          "ci95": [
+            0.0335,
+            0.05
+          ],
+          "p_value": 0.0
+        },
+        "delta_RMSE": {
+          "mean": 0.0502,
+          "ci95": [
+            0.04,
+            0.0603
+          ],
+          "p_value": 0.0
+        },
+        "delta_R2": {
+          "mean": -0.1216,
+          "ci95": [
+            -0.1475,
+            -0.096
+          ],
+          "p_value": 0.0
+        }
+      },
+      "LGBM_Chiral_PhysChem": {
+        "delta_MAE": {
+          "mean": 0.0462,
+          "ci95": [
+            0.0377,
+            0.0547
+          ],
+          "p_value": 0.0
+        },
+        "delta_RMSE": {
+          "mean": 0.0635,
+          "ci95": [
+            0.0531,
+            0.0737
+          ],
+          "p_value": 0.0
+        },
+        "delta_R2": {
+          "mean": -0.155,
+          "ci95": [
+            -0.1817,
+            -0.1284
+          ],
+          "p_value": 0.0
+        }
+      }
+    }
+  },
+  "r4_cliffs": {
+    "R1_10Fold_CV_Clamped": {
+      "RF_NonChiral_FP": {
+        "all_mmps": {
+          "n": 2850764,
+          "delta_MAE": 0.5796,
+          "delta_RMSE": 0.8053,
+          "dir_acc_pct": 72.69,
+          "spearman": 0.6156
+        },
+        "activity_cliffs_ge1": {
+          "n": 707846,
+          "delta_MAE": 1.1177,
+          "delta_RMSE": 1.3481,
+          "dir_acc_pct": 84.94,
+          "spearman": 0.6529
+        },
+        "stereoisomer_pairs": {
+          "n": 78890,
+          "delta_MAE": 0.5363,
+          "delta_RMSE": 0.7558,
+          "dir_acc_pct": 31.52,
+          "spearman": -0.3877
+        },
+        "stereoisomer_cliffs_ge1": {
+          "n": 11222,
+          "delta_MAE": 1.5714,
+          "delta_RMSE": 1.6663,
+          "dir_acc_pct": 18.03,
+          "spearman": -0.6379
+        }
+      },
+      "RF_Chiral_PhysChem": {
+        "all_mmps": {
+          "n": 2850764,
+          "delta_MAE": 0.5028,
+          "delta_RMSE": 0.7321,
+          "dir_acc_pct": 78.21,
+          "spearman": 0.7141
+        },
+        "activity_cliffs_ge1": {
+          "n": 707846,
+          "delta_MAE": 0.9772,
+          "delta_RMSE": 1.24,
+          "dir_acc_pct": 89.57,
+          "spearman": 0.695
+        },
+        "stereoisomer_pairs": {
+          "n": 78890,
+          "delta_MAE": 0.4465,
+          "delta_RMSE": 0.6569,
+          "dir_acc_pct": 67.68,
+          "spearman": 0.4824
+        },
+        "stereoisomer_cliffs_ge1": {
+          "n": 11222,
+          "delta_MAE": 1.2413,
+          "delta_RMSE": 1.4333,
+          "dir_acc_pct": 76.33,
+          "spearman": 0.4316
+        }
+      },
+      "XGB_Chiral_PhysChem": {
+        "all_mmps": {
+          "n": 2850764,
+          "delta_MAE": 0.4929,
+          "delta_RMSE": 0.7202,
+          "dir_acc_pct": 79.23,
+          "spearman": 0.7308
+        },
+        "activity_cliffs_ge1": {
+          "n": 707846,
+          "delta_MAE": 0.9152,
+          "delta_RMSE": 1.1856,
+          "dir_acc_pct": 90.69,
+          "spearman": 0.715
+        },
+        "stereoisomer_pairs": {
+          "n": 78890,
+          "delta_MAE": 0.4317,
+          "delta_RMSE": 0.6412,
+          "dir_acc_pct": 69.91,
+          "spearman": 0.5367
+        },
+        "stereoisomer_cliffs_ge1": {
+          "n": 11222,
+          "delta_MAE": 1.141,
+          "delta_RMSE": 1.3657,
+          "dir_acc_pct": 80.17,
+          "spearman": 0.5016
+        }
+      },
+      "LGBM_Chiral_PhysChem": {
+        "all_mmps": {
+          "n": 2850764,
+          "delta_MAE": 0.5022,
+          "delta_RMSE": 0.7276,
+          "dir_acc_pct": 78.74,
+          "spearman": 0.7229
+        },
+        "activity_cliffs_ge1": {
+          "n": 707846,
+          "delta_MAE": 0.9041,
+          "delta_RMSE": 1.1845,
+          "dir_acc_pct": 90.34,
+          "spearman": 0.7096
+        },
+        "stereoisomer_pairs": {
+          "n": 78890,
+          "delta_MAE": 0.4367,
+          "delta_RMSE": 0.6478,
+          "dir_acc_pct": 69.77,
+          "spearman": 0.5299
+        },
+        "stereoisomer_cliffs_ge1": {
+          "n": 11222,
+          "delta_MAE": 1.128,
+          "delta_RMSE": 1.3706,
+          "dir_acc_pct": 79.52,
+          "spearman": 0.4853
+        }
+      }
+    },
+    "R2_Hierarchical_OOD_Clamped": {
+      "RF_NonChiral_FP": {
+        "all_mmps": {
+          "n": 2850764,
+          "delta_MAE": 0.6338,
+          "delta_RMSE": 0.8835,
+          "dir_acc_pct": 67.58,
+          "spearman": 0.4909
+        },
+        "activity_cliffs_ge1": {
+          "n": 707846,
+          "delta_MAE": 1.364,
+          "delta_RMSE": 1.551,
+          "dir_acc_pct": 78.41,
+          "spearman": 0.5235
+        },
+        "stereoisomer_pairs": {
+          "n": 78890,
+          "delta_MAE": 0.5187,
+          "delta_RMSE": 0.7305,
+          "dir_acc_pct": 0.03,
+          "spearman": -0.0063
+        },
+        "stereoisomer_cliffs_ge1": {
+          "n": 11222,
+          "delta_MAE": 1.5238,
+          "delta_RMSE": 1.6104,
+          "dir_acc_pct": 0.01,
+          "spearman": -0.0085
+        }
+      },
+      "RF_Chiral_PhysChem": {
+        "all_mmps": {
+          "n": 2850764,
+          "delta_MAE": 0.6403,
+          "delta_RMSE": 0.8838,
+          "dir_acc_pct": 68.38,
+          "spearman": 0.4859
+        },
+        "activity_cliffs_ge1": {
+          "n": 707846,
+          "delta_MAE": 1.3629,
+          "delta_RMSE": 1.5393,
+          "dir_acc_pct": 79.18,
+          "spearman": 0.5468
+        },
+        "stereoisomer_pairs": {
+          "n": 78890,
+          "delta_MAE": 0.5112,
+          "delta_RMSE": 0.7172,
+          "dir_acc_pct": 56.63,
+          "spearman": 0.1914
+        },
+        "stereoisomer_cliffs_ge1": {
+          "n": 11222,
+          "delta_MAE": 1.4717,
+          "delta_RMSE": 1.5665,
+          "dir_acc_pct": 62.6,
+          "spearman": 0.2668
+        }
+      },
+      "XGB_Chiral_PhysChem": {
+        "all_mmps": {
+          "n": 2850764,
+          "delta_MAE": 0.6439,
+          "delta_RMSE": 0.8778,
+          "dir_acc_pct": 68.52,
+          "spearman": 0.4974
+        },
+        "activity_cliffs_ge1": {
+          "n": 707846,
+          "delta_MAE": 1.2814,
+          "delta_RMSE": 1.4774,
+          "dir_acc_pct": 80.07,
+          "spearman": 0.5825
+        },
+        "stereoisomer_pairs": {
+          "n": 78890,
+          "delta_MAE": 0.5311,
+          "delta_RMSE": 0.7318,
+          "dir_acc_pct": 55.98,
+          "spearman": 0.1755
+        },
+        "stereoisomer_cliffs_ge1": {
+          "n": 11222,
+          "delta_MAE": 1.4401,
+          "delta_RMSE": 1.5435,
+          "dir_acc_pct": 60.42,
+          "spearman": 0.2802
+        }
+      },
+      "LGBM_Chiral_PhysChem": {
+        "all_mmps": {
+          "n": 2850764,
+          "delta_MAE": 0.6387,
+          "delta_RMSE": 0.8733,
+          "dir_acc_pct": 69.3,
+          "spearman": 0.5128
+        },
+        "activity_cliffs_ge1": {
+          "n": 707846,
+          "delta_MAE": 1.2609,
+          "delta_RMSE": 1.4665,
+          "dir_acc_pct": 80.67,
+          "spearman": 0.5826
+        },
+        "stereoisomer_pairs": {
+          "n": 78890,
+          "delta_MAE": 0.517,
+          "delta_RMSE": 0.718,
+          "dir_acc_pct": 58.18,
+          "spearman": 0.2262
+        },
+        "stereoisomer_cliffs_ge1": {
+          "n": 11222,
+          "delta_MAE": 1.4198,
+          "delta_RMSE": 1.5287,
+          "dir_acc_pct": 64.16,
+          "spearman": 0.3107
+        }
+      }
+    },
+    "R3_Leave_Source_Out_Clamped": {
+      "RF_NonChiral_FP": {
+        "all_mmps": {
+          "n": 2850764,
+          "delta_MAE": 0.6491,
+          "delta_RMSE": 0.9046,
+          "dir_acc_pct": 66.24,
+          "spearman": 0.467
+        },
+        "activity_cliffs_ge1": {
+          "n": 707846,
+          "delta_MAE": 1.4814,
+          "delta_RMSE": 1.628,
+          "dir_acc_pct": 77.36,
+          "spearman": 0.5126
+        },
+        "stereoisomer_pairs": {
+          "n": 78890,
+          "delta_MAE": 0.5186,
+          "delta_RMSE": 0.7304,
+          "dir_acc_pct": 0.0,
+          "spearman": NaN
+        },
+        "stereoisomer_cliffs_ge1": {
+          "n": 11222,
+          "delta_MAE": 1.5238,
+          "delta_RMSE": 1.6103,
+          "dir_acc_pct": 0.0,
+          "spearman": NaN
+        }
+      },
+      "RF_Chiral_PhysChem": {
+        "all_mmps": {
+          "n": 2850764,
+          "delta_MAE": 0.6794,
+          "delta_RMSE": 0.9317,
+          "dir_acc_pct": 63.27,
+          "spearman": 0.3666
+        },
+        "activity_cliffs_ge1": {
+          "n": 707846,
+          "delta_MAE": 1.4949,
+          "delta_RMSE": 1.647,
+          "dir_acc_pct": 72.95,
+          "spearman": 0.4393
+        },
+        "stereoisomer_pairs": {
+          "n": 78890,
+          "delta_MAE": 0.5189,
+          "delta_RMSE": 0.7271,
+          "dir_acc_pct": 54.16,
+          "spearman": 0.118
+        },
+        "stereoisomer_cliffs_ge1": {
+          "n": 11222,
+          "delta_MAE": 1.5008,
+          "delta_RMSE": 1.5928,
+          "dir_acc_pct": 60.13,
+          "spearman": 0.1921
+        }
+      },
+      "XGB_Chiral_PhysChem": {
+        "all_mmps": {
+          "n": 2850764,
+          "delta_MAE": 0.6915,
+          "delta_RMSE": 0.9399,
+          "dir_acc_pct": 63.01,
+          "spearman": 0.3615
+        },
+        "activity_cliffs_ge1": {
+          "n": 707846,
+          "delta_MAE": 1.4477,
+          "delta_RMSE": 1.622,
+          "dir_acc_pct": 73.02,
+          "spearman": 0.4438
+        },
+        "stereoisomer_pairs": {
+          "n": 78890,
+          "delta_MAE": 0.5262,
+          "delta_RMSE": 0.7319,
+          "dir_acc_pct": 53.79,
+          "spearman": 0.106
+        },
+        "stereoisomer_cliffs_ge1": {
+          "n": 11222,
+          "delta_MAE": 1.4846,
+          "delta_RMSE": 1.5823,
+          "dir_acc_pct": 58.87,
+          "spearman": 0.1887
+        }
+      },
+      "LGBM_Chiral_PhysChem": {
+        "all_mmps": {
+          "n": 2850764,
+          "delta_MAE": 0.6836,
+          "delta_RMSE": 0.9328,
+          "dir_acc_pct": 63.68,
+          "spearman": 0.373
+        },
+        "activity_cliffs_ge1": {
+          "n": 707846,
+          "delta_MAE": 1.4736,
+          "delta_RMSE": 1.6321,
+          "dir_acc_pct": 72.76,
+          "spearman": 0.4463
+        },
+        "stereoisomer_pairs": {
+          "n": 78890,
+          "delta_MAE": 0.5424,
+          "delta_RMSE": 0.7499,
+          "dir_acc_pct": 52.52,
+          "spearman": 0.0646
+        },
+        "stereoisomer_cliffs_ge1": {
+          "n": 11222,
+          "delta_MAE": 1.5036,
+          "delta_RMSE": 1.6028,
+          "dir_acc_pct": 53.99,
+          "spearman": 0.1035
+        }
+      }
+    }
+  },
+  "elapsed_seconds": 1372.57
+}
